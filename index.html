@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Table du Vallon — table contemporaine dans le Lavaux. Démonstration réalisée par Wahl BI Consulting.">
-<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'><text%20y='.9em'%20font-size='90'>🍽️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='3' fill='%230B0908'/%3E%3Ccircle cx='11' cy='11' r='8.2' fill='none' stroke='%23C97E45' stroke-width='1.4'/%3E%3Ccircle cx='11' cy='11' r='4.4' fill='none' stroke='%23C97E45' stroke-width='1.2'/%3E%3C/svg%3E">
 <title>Table du Vallon — Table contemporaine · Lavaux</title>
 <link rel="canonical" href="https://restauration.wahl-bi-consulting.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Table du Vallon — Table contemporaine · Lavaux">
+<meta property="og:description" content="Table du Vallon — table contemporaine dans le Lavaux. Démonstration réalisée par Wahl BI Consulting.">
+<meta property="og:url" content="https://restauration.wahl-bi-consulting.ch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Table du Vallon — Table contemporaine · Lavaux">
+<meta name="twitter:description" content="Table du Vallon — table contemporaine dans le Lavaux. Démonstration réalisée par Wahl BI Consulting.">
 <style>
   /* ============================================================
      TABLE DU VALLON — site de démonstration (fictif)
@@ -163,10 +171,7 @@
       radial-gradient(60% 50% at 50% 0%, var(--halo), transparent 70%),
       radial-gradient(40% 30% at 78% 8%, rgba(232,172,108,.16), transparent 70%);
     pointer-events:none;
-    animation:breathe 9s ease-in-out infinite;
   }
-  @keyframes breathe{ 0%,100%{opacity:.85;} 50%{opacity:1;} }
-  @media (prefers-reduced-motion: reduce){ .hero-halo{ animation:none; } }
 
   .hero .wrap{
     position:relative; z-index:2;
@@ -296,7 +301,7 @@
   .dish .tag{
     display:inline-block; margin-left:.6rem; font-family:var(--sans);
     font-size:.62rem; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--copper); border:1px solid var(--line-2); border-radius:20px;
+    color:var(--copper); border:1px solid var(--line-2); border-radius:2px;
     padding:.15em .7em; vertical-align:middle;
   }
   @media (max-width:760px){ .menu-cols{ grid-template-columns:1fr; } }
@@ -369,7 +374,7 @@
   .resa-badge{
     display:inline-flex; align-items:center; gap:.6rem; margin-top:1.6rem;
     font-size:.78rem; letter-spacing:.06em; color:var(--bone-dim);
-    background:var(--char-2); border:1px solid var(--line); border-radius:24px;
+    background:var(--char-2); border:1px solid var(--line); border-radius:2px;
     padding:.5rem 1rem;
   }
   .resa-badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--ember); box-shadow:0 0 10px var(--ember); }
@@ -390,7 +395,7 @@
     padding:.8rem .9rem; width:100%; transition:border-color .2s, box-shadow .2s;
   }
   .field textarea{ resize:vertical; min-height:96px; }
-  .field input::placeholder,.field textarea::placeholder{ color:#6c6250; }
+  .field input::placeholder,.field textarea::placeholder{ color:#8a7e68; }
   .field input:focus,.field select:focus,.field textarea:focus{
     outline:none; border-color:var(--copper);
     box-shadow:0 0 0 3px rgba(201,126,69,.18);
@@ -412,7 +417,7 @@
   .disclaimer{
     display:flex; align-items:flex-start; gap:1rem;
     background:rgba(201,126,69,.08); border:1px solid var(--line-2);
-    border-left:3px solid var(--copper); border-radius:4px;
+    border-radius:4px;
     padding:1.1rem 1.3rem; margin-bottom:2.5rem;
     color:var(--bone); font-size:.95rem;
   }
@@ -434,7 +439,7 @@
   .credit{ font-size:.88rem; color:var(--bone-dim); text-align:right; }
   .credit a{ color:var(--ember); text-decoration:none; font-weight:600; border-bottom:1px solid transparent; transition:border-color .2s; }
   .credit a:hover{ border-color:var(--ember); }
-  .foot-copy{ margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.8rem; color:#7a6f5c; }
+  .foot-copy{ margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.8rem; color:var(--bone-dim); }
 </style>
 </head>
 <body>
@@ -488,7 +493,7 @@
 
       <!-- SVG dessiné : volute de fumée + assiette + couvert -->
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 380 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration : une assiette et une volute de fumée">
+        <svg viewBox="0 0 380 410" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="plateGlow" cx="50%" cy="46%" r="55%">
               <stop offset="0%" stop-color="#2a2015"/>
@@ -541,11 +546,11 @@
       <div class="table-grid">
         <div class="table-copy">
           <p class="first">Nous cuisinons ce que le lac, la Broye et les coteaux de Lavaux veulent bien nous donner cette semaine-là. La carte est courte parce que le marché l'est aussi.</p>
-          <p>Pas de fournisseur anonyme : la féra vient du Léman le matin même, l'agneau d'un élevage de la Broye, les légumes de deux maraîchers entre Rovray et Cully. Ce qui n'est pas de saison n'entre pas en cuisine.</p>
-          <p>La braise est notre signature. Un feu de bois de hêtre tenu tout le service, pour une cuisson qui concentre plus qu'elle ne masque. Le reste tient en un mot : la retenue.</p>
+          <p>Pas de fournisseur anonyme&nbsp;: la féra vient du Léman le matin même, l'agneau d'un élevage de la Broye, les légumes de deux maraîchers entre Rovray et Cully. Ce qui n'est pas de saison n'entre pas en cuisine.</p>
+          <p>La braise est notre signature. Un feu de bois de hêtre tenu tout le service, pour une cuisson qui concentre plus qu'elle ne masque. Le reste tient en un mot&nbsp;: la retenue.</p>
 
           <ul class="pillars">
-            <li><span class="k">Terroir</span><span class="v">Léman, Broye &amp; Lavaux<small>Circuit court, tout à moins de 30 kilomètres.</small></span></li>
+            <li><span class="k">Terroir</span><span class="v">Léman, Broye &amp; Lavaux<small>Circuit court, l'essentiel à moins de 60&nbsp;kilomètres.</small></span></li>
             <li><span class="k">Saison</span><span class="v">Une carte qui bouge<small>Réécrite chaque semaine selon l'arrivage.</small></span></li>
             <li><span class="k">Braise</span><span class="v">Feu de hêtre, tout le service<small>Cuisson vive, assaisonnement discret.</small></span></li>
           </ul>
@@ -553,7 +558,7 @@
 
         <!-- SVG : ligne d'assiette dressée -->
         <div class="table-art" aria-hidden="true">
-          <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration : dressage à l'assiette">
+          <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="220" cy="220" r="200" stroke="#2b2216" stroke-width="1"/>
             <circle cx="220" cy="220" r="150" stroke="#3a2e1f" stroke-width="1.5"/>
             <circle cx="220" cy="220" r="150" stroke="#C97E45" stroke-width="1" opacity=".4" stroke-dasharray="2 8"/>
@@ -586,9 +591,9 @@
         <div class="section-head" style="margin-bottom:0">
           <span class="eyebrow">La carte</span>
           <h2 id="carte-titre">Le menu <em>du soir</em></h2>
-          <p class="lead">Servie à l'assiette, à composer librement, ou en cinq services au menu Vallon. Prix nets en francs suisses, service compris.</p>
+          <p class="lead">Carte servie à l'assiette, à composer librement, ou en cinq services au menu Vallon. Prix nets en francs suisses, service compris.</p>
         </div>
-        <p class="carte-note"><b>Menu Vallon</b> — 5 services à <span style="font-variant-numeric:tabular-nums">CHF 98.–</span> · accord mets &amp; vins <span style="font-variant-numeric:tabular-nums">+ CHF 68.–</span></p>
+        <p class="carte-note"><b>Menu Vallon</b> — 5&nbsp;services à <span style="font-variant-numeric:tabular-nums">CHF&nbsp;98.–</span> · accord mets &amp; vins <span style="font-variant-numeric:tabular-nums">+&nbsp;CHF&nbsp;68.–</span></p>
       </div>
 
       <div class="menu-cols">
@@ -720,7 +725,7 @@
                   <span class="dish-lead" aria-hidden="true"></span>
                   <span class="dish-price"><small>CHF</small>17.–</span>
                 </div>
-                <p class="dish-desc">Ganache 70 %, sarrasin torréfié, fleur de sel.</p>
+                <p class="dish-desc">Ganache 70&nbsp;%, sarrasin torréfié, fleur de sel.</p>
               </div>
               <div class="dish">
                 <div class="dish-line">
@@ -811,7 +816,7 @@
         </svg>
       </div>
 
-      <blockquote>« On baisse la lumière, on monte la braise. <span>Le reste appartient à la table.</span> »</blockquote>
+      <blockquote>«&nbsp;On baisse la lumière, on monte la braise. <span>Le reste appartient à la table.</span>&nbsp;»</blockquote>
     </div>
   </section>
 
@@ -825,7 +830,7 @@
 
       <div class="hours-grid">
         <ul class="hours-list" aria-label="Horaires d'ouverture">
-          <li><span class="day">Mardi – Vendredi</span><span class="time">12h00 – 14h00&nbsp;&nbsp;·&nbsp;&nbsp;19h00 – 22h30</span></li>
+          <li><span class="day">Mardi – Vendredi</span><span class="time">19h00 – 22h30</span></li>
           <li><span class="day">Samedi</span><span class="time">19h00 – 23h00</span></li>
           <li><span class="day">Dimanche</span><span class="time closed">Fermé</span></li>
           <li><span class="day">Lundi</span><span class="time closed">Fermé</span></li>
@@ -843,7 +848,7 @@
             <a href="mailto:reservation@tableduvallon.example">reservation@tableduvallon.example</a>
 
             <span class="label">Accès</span>
-            À 4 minutes à pied de la gare de Cully (ligne Lausanne–Vevey). Parking public de la Gare à 150 mètres.
+            À 4&nbsp;minutes à pied de la gare de Cully (ligne Lausanne–Vevey). Parking public de la Gare à 150&nbsp;mètres.
           </address>
         </div>
       </div>
@@ -868,13 +873,12 @@
           <div class="field-row">
             <div class="field">
               <label for="r-date">Date <span class="req" aria-hidden="true">*</span></label>
-              <input type="date" id="r-date" name="date" autocomplete="off">
+              <input type="date" id="r-date" name="date" autocomplete="off" aria-required="true">
             </div>
             <div class="field">
               <label for="r-heure">Heure <span class="req" aria-hidden="true">*</span></label>
-              <select id="r-heure" name="heure">
+              <select id="r-heure" name="heure" aria-required="true">
                 <option value="">Choisir…</option>
-                <option>12h00</option><option>12h30</option><option>13h00</option>
                 <option>19h00</option><option>19h30</option><option>20h00</option>
                 <option>20h30</option><option>21h00</option>
               </select>
@@ -884,7 +888,7 @@
           <div class="field-row">
             <div class="field">
               <label for="r-couverts">Nombre de couverts <span class="req" aria-hidden="true">*</span></label>
-              <select id="r-couverts" name="couverts">
+              <select id="r-couverts" name="couverts" aria-required="true">
                 <option value="">Choisir…</option>
                 <option>1 personne</option><option>2 personnes</option>
                 <option>3 personnes</option><option>4 personnes</option>
@@ -893,29 +897,29 @@
             </div>
             <div class="field">
               <label for="r-nom">Nom <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="r-nom" name="nom" placeholder="Votre nom" autocomplete="name">
+              <input type="text" id="r-nom" name="nom" placeholder="Votre nom" autocomplete="name" aria-required="true">
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="r-email">Courriel <span class="req" aria-hidden="true">*</span></label>
-              <input type="email" id="r-email" name="email" placeholder="vous@exemple.ch" autocomplete="email">
+              <input type="email" id="r-email" name="email" placeholder="vous@exemple.ch" autocomplete="email" aria-required="true">
             </div>
             <div class="field">
               <label for="r-tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="r-tel" name="telephone" placeholder="+41 …" autocomplete="tel">
+              <input type="tel" id="r-tel" name="telephone" placeholder="+41 …" autocomplete="tel" aria-required="true">
             </div>
           </div>
 
           <div class="field">
-            <label for="r-msg">Une précision ? (allergies, occasion…)</label>
+            <label for="r-msg">Une précision&nbsp;? (allergies, occasion…)</label>
             <textarea id="r-msg" name="message" placeholder="Ce qu'il nous faut savoir avant votre venue."></textarea>
           </div>
 
           <div class="resa-submit">
             <button type="button" class="btn btn-solid" aria-describedby="resa-demo">Envoyer la demande</button>
-            <span class="resa-note" id="resa-demo">Formulaire de démonstration — aucune donnée n'est envoyée.</span>
+            <span class="resa-note" id="resa-demo">Formulaire de démonstration&nbsp;: aucune donnée n'est envoyée.</span>
           </div>
         </form>
       </div>
@@ -939,7 +943,7 @@
     <div class="wrap">
       <p class="disclaimer">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 16H3L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/></svg>
-        <span><strong>Site de démonstration fictif réalisé par Wahl BI Consulting</strong> — ne correspond à aucune entreprise réelle. Établissement, adresse, coordonnées, tarifs et témoignages sont illustratifs et inventés à des fins de présentation.</span>
+        <span><strong>Site de démonstration fictif réalisé par Wahl BI Consulting.</strong> Il ne correspond à aucune entreprise réelle. Établissement, adresse, coordonnées et tarifs sont illustratifs et inventés à des fins de présentation.</span>
       </p>
 
       <h2 id="mentions-titre" style="font-size:1.4rem; margin:0 0 1.5rem;">Mentions légales</h2>
@@ -951,7 +955,7 @@
             Table du Vallon Sàrl <em>(raison sociale fictive)</em><br>
             Chemin du Vallon 12<br>
             1096 Cully · Suisse<br>
-            IDE : CHE-000.000.000 <em>(fictif)</em>
+            IDE&nbsp;: CHE-000.000.000 <em>(fictif)</em>
           </p>
         </div>
         <div>
@@ -959,7 +963,7 @@
           <p>
             <a href="tel:+41210000000">+41 21 000 00 00</a><br>
             <a href="mailto:contact@tableduvallon.example">contact@tableduvallon.example</a><br>
-            Direction de la publication : la gérance.
+            Direction de la publication&nbsp;: la gérance.
           </p>
         </div>
         <div>
@@ -980,22 +984,23 @@
     </div>
   </section>
 
+</main>
+
   <!-- ============================ FOOTER ============================ -->
   <footer class="site-foot">
     <div class="wrap">
       <div class="foot-grid">
-        <div class="foot-brand"><span class="mark">◍</span> Table du <em style="font-style:italic; color:var(--bone-dim)">Vallon</em></div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true">◍</span> Table du <em style="font-style:italic; color:var(--bone-dim)">Vallon</em></div>
         <p class="credit">
           Démonstration réalisée par
           <a href="https://wahl-bi-consulting.ch" target="_blank" rel="noopener noreferrer">Wahl BI Consulting</a>
         </p>
       </div>
       <p class="foot-copy">
-        Ce site est une maquette fictive, sans lien avec un établissement existant. Créée pour illustrer le savoir-faire de Wahl BI Consulting en matière de sites vitrines pour la restauration.
+        Ce site est une maquette fictive, sans lien avec un établissement existant. Elle illustre le savoir-faire de Wahl BI Consulting en matière de sites vitrines pour la restauration.
       </p>
     </div>
   </footer>
 
-</main>
 </body>
 </html>
