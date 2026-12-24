@@ -1,8 +1,7 @@
-// Table du Vallon : le feu de l'accueil, la carte filtrable et la réservation sur plan.
+// Table du Vallon : la carte filtrable et la réservation sur plan. Le dessin d'accueil est dans feu.js.
 // Rien n'est envoyé ni enregistré : les disponibilités sont simulées à partir de la date.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 document.documentElement.classList.add("js");
-const calme = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- Menu du téléphone ---------- */
 const boutonMenu = $(".menu"), nav = $("#navigation");
@@ -10,73 +9,6 @@ const basculer = (ouvert) => { nav.classList.toggle("ouvert", ouvert); boutonMen
 boutonMenu.addEventListener("click", () => basculer(!nav.classList.contains("ouvert")));
 nav.addEventListener("click", (e) => e.target.closest("a") && basculer(false));
 addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("ouvert")) { basculer(false); boutonMenu.focus(); } });
-
-/* ---------- Le feu : un lit de braises calculé pixel par pixel ---------- */
-const VERTEX = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-const FRAGMENT = `precision highp float;uniform vec2 r;uniform float t;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-vec2 h2(vec2 p){float n=h(p);return vec2(n,h(p+n+7.1));}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.;a*=.5;}return s;}
-vec3 feu(float k){return vec3(1.,.36,.07)*smoothstep(0.,.55,k)+vec3(.55,.42,.12)*smoothstep(.42,.95,k)+vec3(.2,.3,.25)*smoothstep(.85,1.2,k);}
-void main(){
-  vec2 u=gl_FragCoord.xy/r.y;float larg=r.x/r.y,hor=.47;vec3 c=vec3(.052,.041,.034);
-  float y=u.y;
-  if(y<hor){
-    float z=.30/(hor+.035-y);vec2 p=vec2((u.x-larg*.5)*z*6.4,z*6.2);
-    p+=.22*vec2(fbm(p*1.3),fbm(p*1.3+9.));
-    vec2 g=floor(p),f=fract(p);float d1=9.,d2=9.;vec2 id=g;vec2 v1=vec2(0.);
-    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j));vec2 q=o+h2(g+o)*.86-f;float d=dot(q,q);if(d<d1){d2=d1;d1=d;id=g+o;v1=q;}else if(d<d2)d2=d;}
-    float bord=sqrt(d2)-sqrt(d1),bosse=1.-smoothstep(0.,.62,d1);
-    float vie=.5+.5*sin(t*.21+h(id)*40.);
-    float chaleur=smoothstep(.22,.74,fbm(p*.34+vec2(-t*.022,t*.017)));
-    float grain=fbm(p*5.2+h(id)*20.),fin=fbm(p*17.);
-    float joint=smoothstep(.30,.0,bord+grain*.16-.05);
-    vec2 nrm=-v1*1.5+(vec2(fbm(p*5.2+vec2(.12,0.)),fbm(p*5.2+vec2(0.,.12)))-grain)*3.;
-    float lum=clamp(.34+nrm.y*.62+nrm.x*.2,0.,1.);
-    float cendre=smoothstep(.40,.72,grain+.18*fin)*(.35+.65*h(id+3.));
-    vec3 charbon=mix(vec3(.030,.022,.019),vec3(.42,.37,.335),cendre*bosse)*(.18+1.05*lum);
-    float coeur=smoothstep(.50,.86,vie*.55+chaleur*.62)*(1.-cendre*.75)*smoothstep(.72,.30,grain);
-    float k=joint*(.10+.56*chaleur)*(.55+.45*grain*1.6)+coeur*(.24+.34*chaleur);
-    float loin=smoothstep(hor,hor-.17,y);
-    vec3 b=charbon*(.30+.70*loin)+charbon*vec3(1.6,.5,.12)*chaleur*1.3+feu(k)*(.55+.55*loin);
-    b+=vec3(.55,.15,.03)*(1.-loin)*.35;
-    c=mix(c,b,smoothstep(hor,hor-.05,y));
-  }
-  float lueur=exp(-pow(max(y-hor+.05,0.)*4.4,1.15));float dans=smoothstep(larg*.95,0.,abs(u.x-larg*.55));
-  c+=vec3(.42,.125,.03)*lueur*(.45+.25*fbm(vec2(u.x*2.,t*.25)))*(.55+.45*dans)*smoothstep(hor-.12,hor+.02,y);
-  for(int i=0;i<26;i++){float a=float(i),s=h(vec2(a,3.)),vit=.035+.05*s,ph=fract(t*vit+h(vec2(a,8.)));
-    vec2 q=vec2(h(vec2(a,1.))*larg+.05*sin(t*.6*s+a+ph*5.)*ph,hor-.14+ph*.62);float d=length(u-q);
-    c+=vec3(1.,.5,.16)*smoothstep(.0028,.0004,d)*(1.-ph)*smoothstep(0.,.08,ph)*1.4;c+=vec3(.5,.16,.03)*.00003/(d*d+.0002)*(1.-ph);}
-  c*=1.-.28*pow(abs(u.x/larg-.5)*2.,3.);
-  c+=(h(gl_FragCoord.xy+fract(t))-.5)*.012;gl_FragColor=vec4(pow(c,vec3(.92)),1.);
-}`;
-function allumer() {
-  const toile = $("#braises"), pause = $(".pause"), gl = toile.getContext("webgl", { antialias: false, powerPreference: "low-power" });
-  if (!gl) return;
-  const nuanceur = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
-  const prog = gl.createProgram(); gl.attachShader(prog, nuanceur(gl.VERTEX_SHADER, VERTEX)); gl.attachShader(prog, nuanceur(gl.FRAGMENT_SHADER, FRAGMENT)); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { toile.remove(); return; }
-  gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
-  const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t");
-  let echelle = Math.min(devicePixelRatio || 1, 1.25), temps = 40, avant = 0, boucle = 0, visible = true, fige = calme.matches, lentes = 0;
-  const tailler = () => { const l = Math.min(1500, toile.clientWidth * echelle), k = l / toile.clientWidth; toile.width = Math.round(l); toile.height = Math.round(toile.clientHeight * k); gl.viewport(0, 0, toile.width, toile.height); dessiner(); };
-  const dessiner = () => { gl.uniform2f(uR, toile.width, toile.height); gl.uniform1f(uT, temps); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  const image = (m) => {
-    boucle = requestAnimationFrame(image); const ecart = m - avant; if (ecart < 30) return; avant = m;
-    // Machine lente : la définition baisse avant que le défilement n'en souffre.
-    if (ecart > 60 && ecart < 400 && ++lentes === 8 && echelle > 0.5) { echelle *= 0.6; lentes = 0; tailler(); }
-    temps += Math.min(ecart, 100) / 1000; dessiner();
-  };
-  const regler = () => { cancelAnimationFrame(boucle); boucle = 0; if (visible && !fige && !document.hidden) { avant = performance.now(); boucle = requestAnimationFrame(image); } pause.textContent = fige ? "Animer le feu" : "Figer le feu"; };
-  pause.hidden = false; pause.addEventListener("click", () => { fige = !fige; regler(); });
-  calme.addEventListener("change", () => { fige = calme.matches; regler(); });
-  document.addEventListener("visibilitychange", regler); new IntersectionObserver(([e]) => { visible = e.isIntersecting; regler(); }).observe(toile);
-  toile.addEventListener("webglcontextlost", () => { cancelAnimationFrame(boucle); toile.style.display = "none"; pause.hidden = true; });
-  new ResizeObserver(tailler).observe(toile); tailler(); regler();
-}
-allumer();
 
 /* ---------- Dates ---------- */
 const nf = (o) => new Intl.DateTimeFormat("fr-CH", o);
