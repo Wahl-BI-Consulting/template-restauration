@@ -143,4 +143,5 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
   th,td{padding-right:10px}
   tbody th{font-size:1.05rem}
 }
+@media(max-height:740px) and (min-width:901px){h1{font-size:min(6.4vw,11.5vh)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
