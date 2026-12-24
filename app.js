@@ -168,7 +168,7 @@ function rafraichir() { const t = TABLES.find((x) => x.n === etat.table); if (t 
 function choisirSoir(d) { etat.soir = d; const r = $(`[name=soir][value="${cle(d)}"]`, f); if (r) r.checked = true; $("#rapide").soir.value = cle(d); rafraichir(); }
 
 for (const d of soirs) {
-  $("#rapide").soir.add(new Option(LONG.format(d), cle(d)));
+  $("#rapide").soir.add(new Option(`${JOUR.format(d)} ${d.getDate()} ${MOIS.format(d)}`, cle(d)));
   if ($$("#soirs label").length < 10) $("#soirs").insertAdjacentHTML("beforeend", `<label class="soirs"><input type="radio" name="soir" value="${cle(d)}" aria-label="${LONG.format(d)}"><span aria-hidden="true">${JOUR.format(d)}<b>${d.getDate()}</b>${MOIS.format(d)}</span></label>`);
 }
 soirs.length = 10; while ($("#rapide").soir.length > 10) $("#rapide").soir.remove(10);
