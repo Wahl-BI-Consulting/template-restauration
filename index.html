@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Table du Vallon, restaurant à la braise à Cully</title>
-<meta name="description" content="Restaurant du soir à Cully, en Lavaux : cuisine à la braise, 24 couverts. Carte filtrable par allergène et réservation sur le plan de la salle.">
+<meta name="description" content="Restaurant du soir à Cully, en Lavaux : cuisine à la braise, 24 couverts. Carte du mois filtrée selon les régimes, réservation sur le plan de la salle.">
 <link rel="canonical" href="https://restauration.wahl-bi-consulting.ch/">
 <meta name="theme-color" content="#0e0b09">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:title" content="Table du Vallon, restaurant à la braise à Cully">
-<meta property="og:description" content="Carte filtrable par allergène et réservation sur le plan de la salle. Site de démonstration.">
+<meta property="og:description" content="La carte du mois, filtrée selon les régimes, et la réservation sur le plan de la salle. Site de démonstration.">
 <meta property="og:url" content="https://restauration.wahl-bi-consulting.ch/">
 <meta property="og:image" content="https://restauration.wahl-bi-consulting.ch/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,113 +42,125 @@
 <section class="accueil" id="haut">
   <canvas id="braises" aria-hidden="true"></canvas>
   <div class="accueil-texte">
-    <h1>Une table du soir à Cully, autour du feu</h1>
+    <h1>Une table du soir à Cully, autour du feu</h1>
     <p>La cuisine passe par la braise de hêtre, du mardi au samedi dès 19 h. Vingt‑quatre couverts, un seul service.</p>
   </div>
   <form class="rapide" id="rapide" aria-label="Chercher une table">
     <label>Soir <select name="soir"></select></label>
-    <label>Couverts <select name="couverts"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option></select></label>
+    <label>Couverts <select name="couverts"></select></label>
     <button type="submit">Voir les tables libres</button>
   </form>
-  <noscript><p class="sans-js">Réservation par téléphone : +41 21 000 00 00</p></noscript>
+  <noscript><p class="sans-js">Réservation par téléphone : +41 21 000 00 00</p></noscript>
   <button class="pause" type="button" hidden>Figer le feu</button>
 </section>
 
 <section class="carte" id="carte">
+  <div class="imprime"><svg class="gravure" viewBox="0 0 120 78" aria-hidden="true"><path d="M16.0 42.8A66 66 0 0 1 104.0 42.8M6.7 32.4A80 80 0 0 1 113.3 32.4M16.0 42.8L6.7 32.4M22.9 37.4L15.0 25.8M30.4 33.0L24.2 20.5M38.5 29.6L33.9 16.4M47.0 27.3L44.2 13.6M55.6 26.1L54.7 12.2M64.4 26.1L65.3 12.2M73.0 27.3L75.8 13.6M81.5 29.6L86.1 16.4M89.6 33.0L95.8 20.5M97.1 37.4L105.0 25.8M104.0 42.8L113.3 32.4M16 42.8V70M104 42.8V70M4 70H116M4 74H116" fill="none" stroke="#111" stroke-width="1"/><path d="M60 66c-9-2-13-8-9-15 1 3 3 4 4 3 0-7 2-12 7-16 0 6 3 8 6 12 1-1 2-3 2-5 5 7 3 18-10 21zM42 66c-5-2-6-6-3-10 1 2 2 2 2 1 0-3 1-6 4-8 0 4 5 7 3 12-1 3-3 4-6 5zM78 66c5-2 6-6 3-10-1 2-2 2-2 1 0-3-1-6-4-8 0 4-5 7-3 12 1 3 3 4 6 5z" fill="#111"/></svg><p class="nom">Table du Vallon</p><p id="titre-imprime">Carte</p></div>
   <div class="carte-tete">
-    <h2>La carte</h2>
-    <p id="carte-semaine">Elle suit les arrivages et change au fil de la semaine.</p>
+    <h2 id="carte-titre">La carte de l’année</h2>
+    <p>Elle suit la pêche du Léman, les récoltes et la chasse. Chaque plat n’y reste que le temps de sa saison.</p>
   </div>
   <form class="filtres" id="filtres" hidden>
-    <fieldset class="saisons"><legend>Saison</legend>
-      <label><input type="radio" name="saison" value="hiver"> <span>Automne et hiver</span></label>
-      <label><input type="radio" name="saison" value="ete"> <span>Printemps et été</span></label>
-    </fieldset>
-    <fieldset class="regimes"><legend>À éviter ce soir</legend>
-      <label><input type="checkbox" name="sans" value="v"> <span>Viande et poisson</span></label>
-      <label><input type="checkbox" name="sans" value="g"> <span>Gluten</span></label>
-      <label><input type="checkbox" name="sans" value="l"> <span>Lait</span></label>
-      <label><input type="checkbox" name="sans" value="n"> <span>Fruits à coque</span></label>
-      <label><input type="checkbox" name="sans" value="o"> <span>Œuf</span></label>
-    </fieldset>
-    <output class="compte" id="compte"></output>
+    <fieldset class="mois"><legend>Mois</legend><div id="mois"></div></fieldset>
+    <fieldset class="regimes"><legend>À éviter ce soir</legend><div data-regimes></div></fieldset>
+    <div class="carte-actions"><output class="compte" id="compte"></output><button class="discret" type="button" id="imprimer">Imprimer cette carte</button></div>
   </form>
-
-  <div class="saison" data-saison="hiver">
-    <h3 class="saison-nom">Carte d’automne et d’hiver</h3>
-    <div class="services">
+  <div class="services">
     <div class="service"><h3>Pour commencer</h3><ul>
-      <li data-a="p v n g"><b>Tartare de truite suisse</b><i>24.–</i><span>Huile de noisette, pomme verte, aneth, pain de seigle grillé</span></li>
-      <li data-a="v l"><b>Velouté de courge musquée</b><i>19.–</i><span>Lard paysan de la Broye, sauge brûlée, crème, graines torréfiées</span></li>
-      <li data-a="o l n"><b>Œuf parfait, topinambour</b><i>21.–</i><span>Crème de topinambour, noisettes du Vully, huile de persil</span></li>
-      <li data-a="l n"><b>Betterave de Rovray sous la cendre</b><i>18.–</i><span>Chèvre frais, vinaigre de sureau, noix concassées</span></li>
+      <li data-a="p n g" data-m="10-1"><b>Tartare de truite suisse</b><i>24.–</i><span>Huile de noisette, pomme verte, raifort, pain de seigle grillé</span><small>D’octobre à janvier</small></li>
+      <li data-a="p l" data-m="2-9"><b>Féra fumée au foin</b><i>24.–</i><span>Crème acidulée, rattes tièdes, vinaigre de sureau</span><small>De février à septembre</small></li>
+      <li data-a="v c l" data-m="10-2"><b>Velouté de courge musquée</b><i>19.–</i><span>Lard paysan de la Broye, sauge brûlée, crème, graines torréfiées</span><small>D’octobre à février</small></li>
+      <li data-a="o l n" data-m="11-3"><b>Œuf parfait, topinambour</b><i>21.–</i><span>Crème de topinambour, noisettes du Vully, huile de persil</span><small>De novembre à mars</small></li>
+      <li data-a="l n" data-m="10-4"><b>Betterave de Rovray sous la cendre</b><i>18.–</i><span>Chèvre frais, vinaigre de sureau, noix concassées</span><small>D’octobre à avril</small></li>
+      <li data-a="o" data-m="3-4"><b>Poireaux grillés</b><i>17.–</i><span>Sauce gribiche, persil plat, vinaigre de cidre</span><small>De mars à avril</small></li>
+      <li data-a="o l" data-m="4-5"><b>Œuf parfait aux morilles</b><i>26.–</i><span>Crème crue, ciboulette, huile de persil</span><small>D’avril à mai</small></li>
+      <li data-a="l n" data-m="5-6"><b>Asperges vertes à la flamme</b><i>22.–</i><span>Séré de chèvre, citron, noisettes torréfiées</span><small>De mai à juin</small></li>
+      <li data-a="o l g" data-m="5-6"><b>Laitue à la braise</b><i>17.–</i><span>Crème d’oseille, jaune d’œuf râpé, pain frotté</span><small>De mai à juin</small></li>
+      <li data-a="g o l" data-m="6-7"><b>Tartelette de petits pois</b><i>19.–</i><span>Jaune d’œuf confit, oseille, crème crue</span><small>De juin à juillet</small></li>
+      <li data-a="l g" data-m="7-9"><b>Tomates de Cully</b><i>18.–</i><span>Séré de chèvre, basilic, pain grillé au feu</span><small>De juillet à septembre</small></li>
+      <li data-a="n" data-m="7-9"><b>Courgette à la flamme</b><i>17.–</i><span>Amandes, menthe, citron, huile de colza grillé</span><small>De juillet à septembre</small></li>
+      <li data-a="l g" data-m="8-10"><b>Chanterelles au beurre</b><i>23.–</i><span>Persil plat, ail doux, pain grillé au feu</span><small>D’août à octobre</small></li>
     </ul></div>
     <div class="service grand"><h3>À la braise</h3><ul>
-      <li data-a="p v l"><b>Filet de perche du lac</b><i>38.–</i><span>Beurre noisette, câpres, persil plat, pommes rattes</span></li>
-      <li data-a="p v o l"><b>Omble chevalier d’élevage rôti</b><i>42.–</i><span>Poireaux confits, sabayon au chasselas de Lavaux</span></li>
-      <li data-a="v"><b>Selle d’agneau de la Broye</b><i>46.–</i><span>Carottes à la cendre, jus au thym, ail noir</span></li>
-      <li data-a="v"><b>Pigeon fermier</b><i>49.–</i><span>Betterave, sauce réduite au vin rouge de Lavaux</span></li>
-      <li data-a="l"><b>Risotto Carnaroli</b><i>34.–</i><span>Champignons des bois, vieux Gruyère AOP, huile de sarriette</span></li>
+      <li data-a="p l" data-m="6-4"><b>Filet de perche du lac</b><i>38.–</i><span>Beurre noisette, câpres, persil plat, pommes rattes</span><small>De juin à avril</small></li>
+      <li data-a="p l" data-m="5-5"><b>Truite suisse entière</b><i>36.–</i><span>Beurre citronné, persil plat, pommes rattes</span><small>En mai</small></li>
+      <li data-a="p o l a" data-m="10-1"><b>Omble chevalier d’élevage rôti</b><i>42.–</i><span>Poireaux confits, sabayon au chasselas de Lavaux</span><small>D’octobre à janvier</small></li>
+      <li data-a="p o l a" data-m="2-5"><b>Omble chevalier du lac</b><i>42.–</i><span>Poireaux confits, sabayon au chasselas de Lavaux</span><small>De février à mai</small></li>
+      <li data-a="p" data-m="6-9"><b>Omble chevalier entier</b><i>42.–</i><span>Fenouil grillé, citron, huile d’herbes</span><small>De juin à septembre</small></li>
+      <li data-a="v" data-m="10-6"><b>Selle d’agneau de la Broye</b><i>46.–</i><span>Carottes à la cendre, jus au thym, ail noir</span><small>D’octobre à juin</small></li>
+      <li data-a="v" data-m="7-9"><b>Selle d’agneau de la Broye</b><i>46.–</i><span>Aubergine fumée, jus au thym, ail noir</span><small>De juillet à septembre</small></li>
+      <li data-a="v a" data-m="12-3"><b>Pigeon fermier</b><i>49.–</i><span>Betterave, sauce réduite au vin rouge de Lavaux</span><small>De décembre à mars</small></li>
+      <li data-a="v" data-m="4-7"><b>Volaille fermière</b><i>39.–</i><span>Oignons nouveaux grillés, jus court au citron</span><small>D’avril à juillet</small></li>
+      <li data-a="v" data-m="8-9"><b>Volaille fermière</b><i>39.–</i><span>Maïs à la braise, jus court à l’estragon</span><small>D’août à septembre</small></li>
+      <li data-a="v g o l a" data-m="10-11"><b>Selle de chevreuil</b><i>52.–</i><span>Spätzli, chou rouge, sauce au vin rouge de Lavaux</span><small>D’octobre à novembre</small></li>
+      <li data-a="" data-m="12-3"><b>Céleri-rave entier sous la cendre</b><i>32.–</i><span>Lentilles vertes, moutarde en grains, jus de légumes rôtis</span><small>De décembre à mars</small></li>
+      <li data-a="" data-m="4-6"><b>Polenta grillée</b><i>30.–</i><span>Épinards, pois chiches croustillants, citron confit</span><small>D’avril à juin</small></li>
+      <li data-a="" data-m="7-8"><b>Aubergine laquée</b><i>32.–</i><span>Sarrasin croustillant, tomates confites, basilic</span><small>De juillet à août</small></li>
+      <li data-a="l" data-m="9-11"><b>Risotto Carnaroli</b><i>34.–</i><span>Champignons des bois, vieux Gruyère AOP, huile de sarriette</span><small>De septembre à novembre</small></li>
     </ul></div>
     <div class="service"><h3>Pour finir</h3><ul>
-      <li data-a="o l g"><b>Soufflé chaud à la poire Williams</b><i>16.–</i><span>Glace fleur de lait, poire pochée. Compter dix minutes</span></li>
-      <li data-a="g l"><b>Tarte fine aux coings</b><i>15.–</i><span>Caramel au beurre salé, crème crue de la ferme</span></li>
-      <li data-a="l"><b>Chocolat et sarrasin</b><i>17.–</i><span>Ganache à 70 % de cacao, sarrasin torréfié, fleur de sel</span></li>
-      <li data-a="l g n"><b>Fromages affinés du Jura</b><i>19.–</i><span>Trois affinages, confiture de cerises noires, pain aux noix</span></li>
+      <li data-a="o l g" data-m="9-3"><b>Soufflé chaud à la poire</b><i>16.–</i><span>Glace fleur de lait, poire pochée. Compter dix minutes</span><small>De septembre à mars</small></li>
+      <li data-a="g l" data-m="10-12"><b>Tarte fine aux coings</b><i>15.–</i><span>Caramel au beurre salé, crème crue de la ferme</span><small>D’octobre à décembre</small></li>
+      <li data-a="g l" data-m="1-4"><b>Tarte fine aux pommes</b><i>15.–</i><span>Caramel au beurre salé, crème crue de la ferme</span><small>De janvier à avril</small></li>
+      <li data-a="o l" data-m="4-6"><b>Rhubarbe pochée</b><i>14.–</i><span>Meringue, double crème</span><small>D’avril à juin</small></li>
+      <li data-a="o l" data-m="5-5"><b>Crème brûlée au foin</b><i>13.–</i><span>Foin de la Broye, sucre brûlé au tison</span><small>En mai</small></li>
+      <li data-a="o l a" data-m="6-7"><b>Cerises tièdes</b><i>14.–</i><span>Kirsch, meringue, double crème</span><small>De juin à juillet</small></li>
+      <li data-a="n l" data-m="7-8"><b>Abricots du Valais rôtis</b><i>15.–</i><span>Romarin, glace à l’amande</span><small>De juillet à août</small></li>
+      <li data-a="g l" data-m="8-9"><b>Tarte aux pruneaux</b><i>14.–</i><span>Pâte levée, cannelle, double crème</span><small>D’août à septembre</small></li>
+      <li data-a="" data-m="1-12"><b>Chocolat et sarrasin</b><i>17.–</i><span>Ganache à l’eau à 70 % de cacao, sarrasin torréfié, fleur de sel</span><small>Toute l’année</small></li>
+      <li data-a="l g n" data-m="1-12"><b>Fromages affinés du Jura</b><i>19.–</i><span>Trois affinages, confiture de cerises noires, pain aux noix</span><small>Toute l’année</small></li>
     </ul></div>
-    </div>
   </div>
-
-  <div class="saison" data-saison="ete">
-    <h3 class="saison-nom">Carte de printemps et d’été</h3>
-    <div class="services">
-    <div class="service"><h3>Pour commencer</h3><ul>
-      <li data-a="p v l"><b>Féra fumée au foin</b><i>24.–</i><span>Concombre, crème acidulée, aneth</span></li>
-      <li data-a="l g"><b>Tomates de Cully</b><i>18.–</i><span>Séré de chèvre, basilic, pain grillé au feu</span></li>
-      <li data-a="n"><b>Courgette à la flamme</b><i>17.–</i><span>Amandes, menthe, citron, huile de colza grillé</span></li>
-      <li data-a="g o l"><b>Tartelette de petits pois</b><i>19.–</i><span>Jaune d’œuf confit, oseille, crème crue</span></li>
-    </ul></div>
-    <div class="service grand"><h3>À la braise</h3><ul>
-      <li data-a="p v l"><b>Filet de perche du lac</b><i>38.–</i><span>Beurre citronné, persil plat, pommes rattes</span></li>
-      <li data-a="p v"><b>Omble chevalier entier</b><i>42.–</i><span>Fenouil grillé, sauce vierge à la tomate</span></li>
-      <li data-a="v"><b>Selle d’agneau de la Broye</b><i>46.–</i><span>Aubergine fumée, jus au thym, ail noir</span></li>
-      <li data-a="v"><b>Volaille fermière</b><i>39.–</i><span>Maïs à la braise, jus court à l’estragon</span></li>
-      <li data-a=""><b>Aubergine laquée</b><i>32.–</i><span>Sarrasin croustillant, tomates confites, basilic</span></li>
-    </ul></div>
-    <div class="service"><h3>Pour finir</h3><ul>
-      <li data-a="n l"><b>Abricots du Valais rôtis</b><i>15.–</i><span>Romarin, glace à l’amande</span></li>
-      <li data-a="o l"><b>Cerises tièdes</b><i>14.–</i><span>Kirsch, meringue, double crème</span></li>
-      <li data-a="l"><b>Chocolat et sarrasin</b><i>17.–</i><span>Ganache à 70 % de cacao, sarrasin torréfié, fleur de sel</span></li>
-      <li data-a="l g n"><b>Fromages affinés du Jura</b><i>19.–</i><span>Trois affinages, confiture de cerises noires, pain aux noix</span></li>
-    </ul></div>
-    </div>
+  <div class="cave">
+    <div><p class="menu-vallon"><b>Menu Vallon, cinq services choisis par la cuisine : CHF 98.–</b> Accord mets et vins : CHF 68.–. Il se sert à toute la table et s’adapte aux régimes signalés.</p><p class="mention">Prix en francs suisses, service et TVA compris. L’équipe confirme les allergènes à table.</p></div>
+    <table class="vins">
+      <caption>Vins de Lavaux et boissons</caption>
+      <thead><tr><td></td><th scope="col">1 dl</th><th scope="col">7 dl</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chasselas d’Épesses, Lavaux AOC <span>avec la perche</span></th><td>7.–</td><td>48.–</td></tr>
+        <tr><th scope="row">Chasselas, Calamin Grand Cru AOC <span>avec les légumes à la cendre</span></th><td>9.50</td><td>66.–</td></tr>
+        <tr><th scope="row">Chasselas, Dézaley Grand Cru AOC <span>avec l’omble et les fromages</span></th><td>10.50</td><td>74.–</td></tr>
+        <tr><th scope="row">Pinot noir, Lavaux AOC <span>avec la volaille et le pigeon</span></th><td>8.–</td><td>56.–</td></tr>
+        <tr><th scope="row">Plant Robert, vieux gamay de Lavaux AOC <span>avec l’agneau</span></th><td>9.–</td><td>62.–</td></tr>
+        <tr><th scope="row">Moût de raisin, sans alcool</th><td>5.–</td><td>32.–</td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="menu-vallon"><b>Menu Vallon, cinq services choisis par la cuisine : CHF 98.–</b> Accord mets et vins : CHF 68.–. Prix en francs suisses, service et TVA compris. L’équipe confirme les allergènes à table.</p>
+  <p class="imprime pied-imprime">Prix en francs suisses, service et TVA compris. L’équipe confirme les allergènes à table.<br>Chemin du Vallon 12, 1096 Cully, +41 21 000 00 00. Du mardi au samedi dès 19 h. Carte de démonstration, restaurant fictif.</p>
 </section>
 
 <section class="salle" id="salle">
   <div class="salle-tete">
     <h2>Choisir sa table</h2>
-    <p>Une bougie allumée signale une table libre. Le plan suit le soir, l’heure et le nombre de couverts.</p>
+    <p>Le plan suit le soir et le nombre de couverts. Un seul service par soir : la table est à vous jusqu’à la fermeture.</p>
   </div>
   <div class="salle-corps">
-    <div class="plan" id="plan" role="group" aria-label="Plan de la salle"></div>
+    <div class="plan-cadre">
+      <div class="plan" id="plan" role="group" aria-label="Plan de la salle"></div>
+      <ul class="legende"><li class="l-libre">Bougie allumée : libre</li><li class="l-prise">Chevalet : déjà réservée</li><li class="l-nue">Table nue : autre taille</li></ul>
+    </div>
     <form class="reserver" id="reserver" novalidate>
       <fieldset class="soirs"><legend>Soir</legend><div id="soirs"></div></fieldset>
       <div class="ligne">
-        <label>Couverts <select name="couverts" id="couverts"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes et plus</option></select></label>
+        <label>Couverts <select name="couverts" id="couverts"></select></label>
         <label>Arrivée <select name="heure" id="heure"><option>19 h 00</option><option>19 h 30</option><option>20 h 00</option><option>20 h 30</option></select></label>
       </div>
       <p class="etat" id="etat" aria-live="polite"></p>
       <div class="coordonnees" id="coordonnees">
-        <label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" aria-describedby="nom-e"><p class="erreur" id="nom-e"></p>
-        <label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="tel-e"><p class="erreur" id="tel-e"></p>
-        <label for="mot">Une précision (facultatif)</label><textarea id="mot" name="mot" rows="2"></textarea>
+        <label for="nom">Nom</label><input id="nom" name="nom" maxlength="80" autocomplete="name" aria-describedby="nom-e"><p class="erreur" id="nom-e"></p>
+        <label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" maxlength="30" autocomplete="tel" aria-describedby="tel-e"><p class="erreur" id="tel-e"></p>
+        <fieldset class="regimes"><legend>À signaler à la cuisine</legend><div data-regimes></div></fieldset>
+        <fieldset class="regimes"><legend>À prévoir en salle</legend>
+          <label><input type="checkbox" name="venue" value="une chaise haute"> <span>Chaise haute</span></label>
+          <label><input type="checkbox" name="venue" value="l’accès en fauteuil roulant"> <span>Fauteuil roulant</span></label>
+          <label><input type="checkbox" name="venue" value="un anniversaire"> <span>Anniversaire</span></label>
+        </fieldset>
+        <label for="mot">Une précision (facultatif)</label><textarea id="mot" name="mot" rows="2" maxlength="300"></textarea>
         <button type="submit">Demander cette table</button>
       </div>
       <div class="recap" id="recap" tabindex="-1" hidden></div>
     </form>
-    <noscript><p class="sans-js">Le plan demande JavaScript. Réservation par téléphone : +41 21 000 00 00.</p></noscript>
+    <noscript><p class="sans-js">Le plan demande JavaScript. Réservation par téléphone : +41 21 000 00 00.</p></noscript>
   </div>
 </section>
 
@@ -160,9 +172,10 @@
       <caption>D’où viennent les produits</caption>
       <thead><tr><th scope="col">Produit</th><th scope="col">Provenance</th><th scope="col">Arrivée en cuisine</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Perche, et l’été féra et omble</th><td>Léman</td><td>Le matin de la pêche</td></tr>
-        <tr><th scope="row">Truite et omble d’hiver</th><td>Pisciculture vaudoise</td><td>Le mardi et le vendredi</td></tr>
-        <tr><th scope="row">Agneau, lard</th><td>Broye</td><td>Le mardi</td></tr>
+        <tr><th scope="row">Perche, féra et omble du lac</th><td>Léman</td><td>Le matin de la pêche</td></tr>
+        <tr><th scope="row">Truite, et omble d’élevage</th><td>Pisciculture vaudoise</td><td>Le mardi et le vendredi</td></tr>
+        <tr><th scope="row">Agneau, lard, volaille</th><td>Broye</td><td>Le mardi</td></tr>
+        <tr><th scope="row">Chevreuil</th><td>Chasse suisse</td><td>En octobre et novembre</td></tr>
         <tr><th scope="row">Légumes</th><td>Rovray et Cully</td><td>Le mardi et le vendredi</td></tr>
         <tr><th scope="row">Vins</th><td>Lavaux, en majorité</td><td>Au fil des millésimes</td></tr>
         <tr><th scope="row">Bois de hêtre</th><td>Jorat</td><td>Séché deux ans</td></tr>
@@ -180,13 +193,13 @@
     <div><dt>Mardi à vendredi</dt><dd>19 h 00 à 22 h 30</dd></div>
     <div><dt>Samedi</dt><dd>19 h 00 à 23 h 00</dd></div>
     <div><dt>Dimanche et lundi</dt><dd>Fermé</dd></div>
-    <div><dt>24 et 25 décembre, 1<sup>er</sup> janvier</dt><dd>Fermé</dd></div>
+    <div><dt>24 et 25 décembre, 1<sup>er</sup> janvier</dt><dd>Fermé</dd></div>
   </dl>
   <address>
     Chemin du Vallon 12<br>1096 Cully<br>
-    +41 21 000 00 00<br>
+    +41 21 000 00 00<br>
     <a href="mailto:reservation@tableduvallon.example">reservation@tableduvallon.example</a>
-    <span>Gare de Cully à 4 minutes à pied. Parking public de la gare à 150 mètres.</span>
+    <span>Gare de Cully à 4 minutes à pied. Parking public de la gare à 150 mètres.</span>
   </address>
 </section>
 </main>

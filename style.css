@@ -42,18 +42,32 @@ h1{font-size:clamp(2.9rem,8.1vw,9.2rem);max-width:12.5ch;line-height:.95}
 .carte,.salle,.provenance,.venir{max-width:calc(1440px + 2*var(--marge));margin:0 auto;padding:clamp(80px,12vh,150px) var(--marge)}
 .carte-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 40px}
 .carte-tete p{color:var(--cendre);max-width:28em}
-.filtres{display:flex;flex-wrap:wrap;gap:18px 56px;align-items:end;margin:44px 0 10px}
+.filtres{margin:44px 0 0}
+.filtres .regimes{margin-top:24px}
 fieldset{border:0;padding:0;min-width:0}
 legend{padding:0 0 10px;color:var(--cendre);font-size:15px}
-.filtres label{display:inline-flex;margin:0 6px 8px 0;cursor:pointer}
-.filtres input,.soirs input{position:absolute;opacity:0;width:44px;height:44px}
-.filtres span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--trait);border-radius:3px}
-.filtres input:checked+span{background:var(--lin);color:var(--nuit);border-color:var(--lin)}
-.filtres input:focus-visible+span,.soirs input:focus-visible+span{outline:2px solid var(--feu);outline-offset:3px}
-.compte{color:var(--feu);min-height:44px;display:flex;align-items:center}
-.saison{margin-top:44px}
-.saison-nom{font-size:1.7rem;color:var(--cendre);margin-bottom:28px}
-.js .saison-nom{display:none}
+.regimes label{display:inline-flex;margin:0 6px 8px 0;cursor:pointer}
+.mois div{display:grid;grid-template-columns:repeat(12,1fr);border:1px solid var(--trait);border-radius:3px}
+.mois label{position:relative;cursor:pointer}
+.mois label+label{border-left:1px solid var(--trait)}
+.mois span{display:flex;align-items:center;justify-content:center;min-height:54px;font:400 1.15rem Fraunces,Georgia,serif;color:var(--cendre)}
+.mois input:checked+span{background:var(--braise);color:#1b0b02}
+.mois label:hover span:not(:checked+span){color:var(--lin)}
+.regimes input,.soirs input,.mois input{position:absolute;opacity:0;width:44px;height:44px}
+.regimes span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--trait);border-radius:3px}
+.regimes input:checked+span{background:var(--lin);color:var(--nuit);border-color:var(--lin)}
+.regimes input:focus-visible+span,.soirs input:focus-visible+span,.mois input:focus-visible+span{outline:2px solid var(--feu);outline-offset:3px}
+.carte-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-top:18px}
+.compte{color:var(--feu)}
+.recap p+p{margin-top:4px}
+.suite{display:grid;gap:8px;margin-top:20px}
+.suite button:first-child{border-color:var(--feu);color:var(--feu)}
+.recap .dit{margin-top:14px;color:var(--feu);overflow-wrap:anywhere}
+.recap .dit:empty{display:none}
+.discret,.recap button{background:none;border:1px solid #7b6a5c;border-radius:3px;min-height:46px;padding:0 18px}
+.discret:hover,.recap button:hover{border-color:var(--feu);color:var(--feu)}
+.services{margin-top:52px}
+.imprime{display:none}
 .services{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(36px,5vw,90px)}
 .service h3{font-size:1.45rem;color:var(--feu);margin-bottom:22px}
 .service ul{list-style:none;padding:0}
@@ -64,16 +78,32 @@ legend{padding:0 0 10px;color:var(--cendre);font-size:15px}
 .service span{grid-column:1;color:var(--cendre);font-size:16px;line-height:1.45}
 .service li.ecarte{opacity:.7}
 .service li.ecarte b{text-decoration:line-through;text-decoration-thickness:1px;font-weight:300}
+.service li[hidden],.js .service small:empty{display:none}
+.service small{grid-column:1/-1;font-size:15px;color:var(--feu)}
 .service li em{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--feu)}
-.menu-vallon{margin-top:26px;max-width:62em;color:var(--cendre)}
-.menu-vallon b{color:var(--lin);font-weight:500}
+.cave{display:grid;grid-template-columns:1fr 1.6fr;gap:32px clamp(36px,7vw,130px);margin-top:44px;padding-top:48px;border-top:1px solid var(--trait)}
+.menu-vallon{color:var(--cendre);max-width:26em}
+.menu-vallon b{display:block;margin-bottom:12px;color:var(--lin);font:400 1.6rem/1.3 Fraunces,Georgia,serif}
+.vins caption{color:var(--feu);font:300 1.45rem/1.02 Fraunces,Georgia,serif;padding-bottom:14px}
+.vins td{text-align:right;white-space:nowrap;padding-right:0;width:4.6em;font:400 1.1rem/1.5 Fraunces,Georgia,serif}
+.vins thead th{text-align:right;padding:0 0 8px}
+.vins thead td{padding:0;width:auto}
+.vins th,.vins td{padding-top:10px;padding-bottom:10px}
+.vins th span{color:var(--cendre);font:400 16px/1.5 "Inter Tight",sans-serif;margin-left:.5em}
+.mention{margin-top:20px;color:var(--cendre);max-width:26em}
 
 .salle{max-width:none;background:linear-gradient(var(--nuit),#130e0a 20%,#130e0a 80%,var(--nuit))}
 .salle-tete,.salle-corps{max-width:1440px;margin:0 auto}
 .salle-tete{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:end}
 .salle-tete p{color:var(--cendre);max-width:30em}
 .salle-corps{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:clamp(28px,3.4vw,64px);margin-top:52px;align-items:start}
+.plan-cadre{position:sticky;top:96px}
 .plan{position:relative}
+.legende{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;padding:14px 0 0;color:var(--cendre);font-size:15px}
+.legende li{display:flex;align-items:center;gap:9px}
+.legende li::before{content:"";width:14px;height:14px;border-radius:50%;background:#ffb14d;box-shadow:0 0 10px 3px #ff9a4a66}
+.legende .l-prise::before{width:20px;height:13px;border-radius:0;background:#cbbba6;box-shadow:none;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.legende .l-nue::before{border-radius:2px;background:#4d3727;box-shadow:none}
 .plan svg{display:block;width:100%;height:auto;border-radius:4px}
 .table{position:absolute;transform:translate(-50%,-50%);background:none;border:0;border-radius:50%;padding:0;min-width:44px;min-height:44px}
 .table[data-forme=rect]{border-radius:10px}
@@ -86,11 +116,15 @@ legend{padding:0 0 10px;color:var(--cendre);font-size:15px}
 .soirs input:checked+span{background:var(--lin);color:#3c322a;border-color:var(--lin)}
 .soirs input:checked+span b{color:var(--nuit)}
 .ligne{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.reserver label{color:var(--cendre);font-size:15px}
-.reserver select,.reserver input:not([type=radio]),.reserver textarea{display:block;width:100%;margin-top:6px;background:#0e0b09;color:var(--lin);border:1px solid #7b6a5c;border-radius:3px;min-height:48px;padding:10px 14px;font-size:17px}
+.reserver label,.reserver legend{color:var(--cendre);font-size:15px}
+.reserver .regimes{margin:4px 0 14px}
+.reserver .regimes span{padding:0 13px;color:var(--lin)}
+.reserver .regimes input:checked+span{color:var(--nuit)}
+.reserver select,.reserver input:not([type=radio],[type=checkbox]),.reserver textarea{display:block;width:100%;margin-top:6px;background:#0e0b09;color:var(--lin);border:1px solid #7b6a5c;border-radius:3px;min-height:48px;padding:10px 14px;font-size:17px}
 .reserver [aria-invalid=true]{border-color:#ff8f6b}
 .erreur{color:#ffab8f;font-size:15px;min-height:1.5em}
 .etat{margin:20px 0;padding:16px 0;border-block:1px solid var(--trait);font:400 1.3rem/1.35 Fraunces,Georgia,serif;min-height:90px}
+.etat small{display:block;margin-top:8px;font:400 16px/1.45 "Inter Tight",sans-serif;color:var(--cendre)}
 .etat button{display:block;margin-top:10px;background:none;border:1px solid var(--feu);border-radius:3px;min-height:44px;padding:0 16px;font:500 16px "Inter Tight",sans-serif;color:var(--feu)}
 .coordonnees button{margin-top:18px;width:100%}
 .recap{border:1px solid var(--feu);border-radius:4px;padding:24px}
@@ -121,7 +155,7 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
 .texte h2{font-size:1.6rem;margin:34px 0 8px}
 .texte .retour{display:inline-flex;align-items:center;min-height:46px;margin-top:28px}
 
-@media(max-width:1080px){.services{grid-template-columns:1fr 1fr}.service.grand{grid-row:span 2}.salle-corps{grid-template-columns:1fr}.venir{grid-template-columns:1fr 1fr}.venir>div:first-child{grid-column:1/-1}}
+@media(max-width:1080px){.services,.cave{grid-template-columns:1fr 1fr}.service.grand{grid-row:span 2}.salle-corps{grid-template-columns:1fr}.plan-cadre{position:static}.venir{grid-template-columns:1fr 1fr}.venir>div:first-child{grid-column:1/-1}}
 /* Écran debout : le foyer se règle sur la largeur, sous le texte ; --socle le remonte au-dessus du formulaire. */
 @media(max-aspect-ratio:1/1){
   .accueil{--socle:60px;padding-bottom:64px;background:#0b0807 url(foyer-haut.webp) left 50% bottom calc(var(--socle) - 50vw)/100% auto no-repeat}
@@ -142,7 +176,13 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
 }
 @media(max-width:620px){
   body{font-size:16px}
-  .services{grid-template-columns:1fr}
+  .services,.cave{grid-template-columns:1fr}
+  .mois div{grid-template-columns:repeat(4,1fr)}
+  .mois label{border:0!important}
+  .mois span{min-height:48px}
+  .vins th span{display:block;margin:0}
+  .vins td{width:3.8em}
+  .carte-actions{align-items:stretch;flex-direction:column}
   .accueil{--socle:190px;min-height:calc(100svh - 96px)}
   .accueil-texte{margin-bottom:76vw}
   .rapide{display:grid;grid-template-columns:1fr 1fr;margin-top:0}
@@ -154,3 +194,33 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
 }
 @media(max-height:860px) and (min-width:901px){h1{font-size:min(6.4vw,10vh)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* La carte imprimée : une page A4, noir sur blanc, sans les plats écartés par les régimes choisis. */
+@page{size:A4;margin:11mm 18mm 9mm}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#111;font-size:9.6pt;line-height:1.35}
+  .demo,.entete,.accueil,.carte-tete,.filtres,.salle,.provenance,.venir,.pied,.evitement,.mention,.service small,.service li.ecarte,.service li em,.vins th span{display:none!important}
+  .carte{max-width:none;padding:0}
+  .imprime{display:block;text-align:center}
+  .gravure{width:31mm}
+  .imprime .nom{font-size:25pt;font-weight:400;margin-top:1mm}
+  #titre-imprime{font-size:10.5pt;margin-top:1mm}
+  .services{display:block;margin-top:5mm}
+  .service{break-inside:avoid;margin-bottom:4mm}
+  .service h3{color:#111;text-align:center;font-size:13pt;font-weight:500;margin-bottom:2.2mm}
+  .service ul{display:grid;grid-template-columns:1fr 1fr;gap:2.3mm 12mm}
+  .service.grand ul{grid-template-columns:1fr;gap:2.1mm;padding:0 12mm}
+  .service li{padding:0;gap:0 5mm;align-content:start}
+  .service b{font-size:11.5pt;line-height:1.2}
+  .service.grand b{font-size:13pt}
+  .service i{font-size:11pt;line-height:1.25}
+  .service span,.menu-vallon{color:#333;font-size:9.2pt;line-height:1.35}
+  .cave{display:block;margin:0;padding:0;border:0}
+  .menu-vallon{max-width:none;text-align:center;border:solid #111;border-width:.3mm 0;padding:2.6mm 0}
+  .menu-vallon b{color:#111;font-size:12pt;margin:0}
+  .vins{margin:3mm auto 0;width:82%}
+  .vins caption{color:#111;text-align:center;font-size:13pt;font-weight:500;padding-bottom:1mm}
+  .vins th,.vins td{border:0;padding:.4mm 0;font-size:9.8pt;line-height:1.2;color:#111}
+  .pied-imprime{font-size:8.4pt;color:#444;margin-top:3mm}
+}
