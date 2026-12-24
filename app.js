@@ -187,6 +187,56 @@ f.addEventListener("submit", (e) => {
   $("#coordonnees").hidden = true; r.hidden = false; r.focus();
 });
 
+/* ---------- Le foyer en coupe, de l'allumage à la fin du service ---------- */
+// Par heure : flamme, braise, bûches, hauteur du gril, ce qui cuit au-dessus et dessous, part du lit formée, phrase.
+const FEU = [
+  ["16 h", 0.55, 0.12, 1, 0, 0, 0, 0.12, "Le feu prend, avec des bûches de hêtre séchées deux ans."],
+  ["17 h", 1, 0.45, 0.85, 0, 0, 0, 0.5, "Les flammes sont hautes. Rien ne cuit encore."],
+  ["18 h", 0.45, 0.8, 0.2, 0, 0, 1, 0.92, "La flamme tombe. Les légumes entrent sous la cendre."],
+  ["19 h", 0.08, 1, 0, 0, 1, 1, 1, "La braise est prête. Le poisson va sur les bords, la viande au centre."],
+  ["21 h", 0, 0.62, 0, 46, 1, 1, 1, "La chaleur baisse : le gril descend vers la braise."],
+];
+{
+  const boite = $("#coupe"), alea = (i, k) => hasard(`braise ${i}/${k}`), dome = (x) => 96 * Math.exp(-(((x - 600) / 250) ** 2)) + 34, SOL = 470, LEGUMES = [[340, 440, 27, "#6b1f33"], [398, 445, 22, "#7c2740"], [856, 438, 30, "#b9a27c"]];
+  const charbons = Array.from({ length: 260 }, (_, i) => { const x = 600 + (alea(i, "x") - 0.5) * 2 * 330 * (0.55 + 0.45 * alea(i, "z")), y = SOL - 6 - (dome(x) - 12) * alea(i, "y"); return { x, y, r: 10 + 11 * alea(i, "r"), i, rang: alea(i, "q"), vif: Math.exp(-(((x - 600) / 230) ** 2)) * (0.55 + 0.45 * alea(i, "v")) }; }).sort((a, b) => a.y - b.y);
+  const devant = ({ x, y }) => y > 436 && !LEGUMES.some(([a, , r]) => Math.abs(x - a) < r + 10 && y < 452);
+  const morceau = ({ x, y, r, i }) => `<path class="charbon" d="M${Array.from({ length: 7 }, (_, k) => { const a = (k / 7) * 6.283, q = r * (0.72 + 0.4 * alea(i, k)); return `${(x + q * 1.15 * Math.cos(a)).toFixed(1)} ${(y + q * 0.8 * Math.sin(a)).toFixed(1)}`; }).join("L")}Z"/>`;
+  const LANGUE = "M52 0C54 20 82 34 80 62C79 86 66 100 50 100C32 100 19 86 20 66C21 48 35 45 32 24C45 34 53 22 52 0Z";
+  const flamme = (x, h, l, sens = 1) => `<g class="flamme" style="transform-origin:${x}px 446px"><path d="${LANGUE}" fill="url(#langue)" transform="translate(${x - l * sens} ${446 - h}) scale(${(l / 50) * sens} ${h / 100})"/><path d="${LANGUE}" fill="url(#coeur)" transform="translate(${x + l * 0.5 * sens} ${446 - h * 0.56}) scale(${(-l / 100) * sens} ${(h * 0.56) / 100})"/></g>`;
+  const buche = (x, y, r) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#4a3020" stroke="#1d110a" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r - 9}" fill="#a57242"/>${[0.7, 0.48, 0.26].map((k) => `<circle cx="${x}" cy="${y}" r="${(r - 9) * k}" fill="none" stroke="#6d4524" stroke-width="2"/>`).join("")}<path d="M${x} ${y}l${r * 0.55} ${-r * 0.4}" stroke="#4f2f17" stroke-width="3"/></g>`;
+  const poisson = (x, sens) => `<g transform="translate(${x} 262) scale(${sens} 1)"><path d="M-78 2C-60 -22 0 -30 52 -7L84 -25C78 -9 78 5 86 21L52 7C6 26 -56 24 -78 2Z" fill="url(#chair)"/><path d="M-10 -21l18 -13 16 16z" fill="#7b4a2b"/><path d="M-52 -12c7 8 7 18 1 25" fill="none" stroke="#2c1409" stroke-width="2.5"/><circle cx="-63" cy="-3" r="3.4" fill="#160a05"/>${[[-28, -10], [-10, -4], [6, -12], [22, -4], [36, -7]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.4" fill="#ffd9a6" opacity=".7"/>`).join("")}<path d="M-34 -18l-9 36M-8 -22l-9 44M20 -17l-9 32" stroke="#1d0c05" stroke-width="4" opacity=".55"/></g>`;
+  const legume = (x, y, r, teinte) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${teinte}"/><path d="M${x - r * 0.6} ${y - r * 0.5}a${r} ${r} 0 0 1 ${r} ${-r * 0.35}" fill="none" stroke="#fff3" stroke-width="4"/><path d="M${x} ${y - r}l-5 -13M${x} ${y - r}l6 -11" stroke="#3b3a1c" stroke-width="4"/></g>`;
+  const mot = (x, y, a, texte, trait, classe) => `<g class="mot ${classe}"><path d="${trait}" fill="none" stroke="#bcb0a4" stroke-width="1.5"/><text x="${x}" y="${y}" text-anchor="${a}">${texte}</text></g>`;
+  const pierre = (x, l) => [0, 1, 2, 3, 4, 5].map((k) => `<rect x="${x + 2}" y="${k * 80 + 2}" width="${l - 4}" height="76" rx="5" fill="hsl(${26 + k * 3} ${12 + (k % 3) * 3}% ${15 + ((k * 7) % 4) * 1.6}%)"/>`).join("");
+  boite.innerHTML = `<svg viewBox="0 0 1200 560" aria-hidden="true"><defs>
+    <radialGradient id="halo" cx=".5" cy=".86" r=".62"><stop offset="0" stop-color="#ff8a35" stop-opacity=".85"/><stop offset=".4" stop-color="#c14a12" stop-opacity=".38"/><stop offset="1" stop-color="#5c1a06" stop-opacity="0"/></radialGradient>
+    <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4128"/><stop offset=".55" stop-color="#c07a45"/><stop offset="1" stop-color="#ffb35f"/></linearGradient><linearGradient id="rotir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43190c"/><stop offset=".6" stop-color="#9b4420"/><stop offset="1" stop-color="#ff9a45"/></linearGradient>
+    <linearGradient id="langue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a2e" stop-opacity=".2"/><stop offset=".25" stop-color="#ff8f27"/><stop offset=".7" stop-color="#e9560f" stop-opacity=".85"/><stop offset="1" stop-color="#b52c05" stop-opacity=".25"/></linearGradient><linearGradient id="coeur" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe08a" stop-opacity=".3"/><stop offset=".3" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffb13d" stop-opacity=".35"/></linearGradient>
+    <radialGradient id="reflet" cx="1" cy=".86" r=".72"><stop offset="0" stop-color="#ff8a35" stop-opacity=".48"/><stop offset=".5" stop-color="#d9601c" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a35" stop-opacity="0"/></radialGradient><radialGradient id="lit" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#ffd26a"/><stop offset=".45" stop-color="#ff7d1c"/><stop offset="1" stop-color="#5a1604"/></radialGradient>
+    <pattern id="briques" width="92" height="44" patternUnits="userSpaceOnUse"><rect width="92" height="44" fill="#150c08"/><rect x="1.5" y="1.5" width="89" height="19" rx="2" fill="#3b1d13"/><rect x="-44.5" y="23.5" width="89" height="19" rx="2" fill="#442216"/><rect x="47.5" y="23.5" width="89" height="19" rx="2" fill="#371a11"/></pattern></defs>
+    <rect x="170" width="860" height="${SOL}" fill="url(#briques)"/><rect x="170" width="860" height="${SOL}" fill="#0a0604" opacity=".55"/>${pierre(0, 170)}${pierre(1030, 170)}<g id="lueur-coupe"><rect x="170" width="860" height="${SOL}" fill="url(#halo)"/><rect width="170" height="${SOL}" fill="url(#reflet)"/><rect x="-1200" width="170" height="${SOL}" fill="url(#reflet)" transform="scale(-1 1)"/></g><rect y="${SOL}" width="1200" height="90" fill="url(#briques)"/><path d="M0 ${SOL}h1200" stroke="#0a0604" stroke-width="5"/>
+    <g id="buches">${buche(500, 432, 36)}${buche(585, 434, 34)}${buche(668, 430, 38)}${buche(545, 372, 33)}${buche(626, 370, 35)}</g>
+    <g>${flamme(515, 215, 50)}${flamme(695, 195, 46, -1)}${flamme(565, 300, 64, -1)}${flamme(648, 275, 58)}${flamme(606, 350, 72)}</g>
+    <path id="lit-vif" d="M${Array.from({ length: 41 }, (_, k) => 290 + k * 15.5).map((x) => `${x} ${(SOL - dome(x) * 0.84 * Math.min(1, (x - 290) / 90, (910 - x) / 90)).toFixed(1)}`).join("L")}L910 ${SOL}H290Z" fill="url(#lit)"/>
+    <g>${charbons.filter((c) => !devant(c)).map(morceau).join("")}</g><g id="dessous">${LEGUMES.map((x) => legume(...x)).join("")}</g><g>${charbons.filter(devant).map(morceau).join("")}</g>
+    <g id="gril"><path d="M206 -60V292M994 -60V292" stroke="#4d443d" stroke-width="7"/><path d="M190 288h820" stroke="#1b1512" stroke-width="13"/><path d="M190 291h820" stroke="#e07a34" stroke-width="3" opacity=".75"/><g id="dessus">${poisson(322, 1)}${poisson(880, -1)}
+      <rect x="498" y="222" width="152" height="61" rx="29" fill="url(#rotir)"/><path d="M528 223c5 20 5 40 0 60M560 222c5 20 5 41 0 61M592 222c5 20 5 41 0 61M622 223c5 20 5 40 0 60" fill="none" stroke="#e6c79a" stroke-width="2.5"/>
+      <path d="M686 236c-5 -20 -4 -34 3 -46M709 232c-5 -22 -4 -36 3 -48M732 232c-5 -22 -4 -36 3 -48M754 236c-5 -20 -4 -32 3 -43" fill="none" stroke="#e2c8a0" stroke-width="7" stroke-linecap="round"/><path d="M668 256c0 -20 16 -28 46 -28 34 0 58 8 58 30 0 18 -16 25 -52 25 -34 0 -52 -8 -52 -27z" fill="url(#rotir)"/><path d="M698 232c-3 16 -3 32 0 48M721 230c-3 16 -3 34 0 51M744 233c-3 14 -3 32 0 48" fill="none" stroke="#2f1108" stroke-width="3" opacity=".6"/></g></g>
+    ${mot(322, 150, "middle", "Bord : braise douce, le poisson", "M322 162V226", "haut")}${mot(620, 96, "middle", "Centre : braise vive, la viande", "M620 108V206", "haut")}${mot(420, 530, "middle", "Dessous : cendre chaude, les légumes", "M384 508V466", "bas")}</svg>
+  <fieldset class="mois heures-feu"><legend>Le feu, heure par heure</legend><div>${FEU.map(([h], i) => `<label><input type="radio" name="feu" value="${i}"${i === 3 ? " checked" : ""}><span>${h}</span></label>`).join("")}</div></fieldset><p class="dit-feu" aria-live="polite"></p>`;
+  const morceaux = $$(".charbon", boite), regler = (i) => {
+    const [, flammes, chaleur, bois, descente, dessus, dessous, part, phrase] = FEU[i];
+let k = 0; for (const liste of [charbons.filter((c) => !devant(c)), charbons.filter(devant)]) for (const { vif, i: n, rang } of liste) { const c = Math.min(1, vif * chaleur * 1.1), cendre = alea(n, "c") > 0.62 + 0.3 * chaleur, x = morceaux[k++].style; x.fill = cendre ? `hsl(24 ${10 + 24 * c}% ${15 + 24 * c}%)` : `hsl(${8 + 20 * c} ${22 + 74 * Math.min(1, c * 2.2)}% ${6 + 40 * c}%)`; x.opacity = rang <= part ? 1 : 0; }
+    $("#lit-vif").style.opacity = part * chaleur;
+    $$(".flamme", boite).forEach((x, k) => { x.style.transform = `scale(${0.6 + 0.4 * flammes},${Math.max(0.02, flammes * (k % 2 ? 0.92 : 1))})`; x.style.opacity = flammes > 0.05 ? 0.9 : 0; });
+    $("#buches").style.opacity = bois; $("#lueur-coupe").style.opacity = 0.25 + 0.75 * Math.max(flammes, chaleur * 0.8); $("#gril").style.transform = `translateY(${descente}px)`; $("#dessus").style.opacity = dessus; $("#dessous").style.opacity = dessous;
+    for (const x of $$(".mot", boite)) x.style.opacity = x.classList.contains("bas") ? dessous : dessus && !descente ? 1 : 0;
+    $(".dit-feu", boite).textContent = phrase;
+  };
+  const cadrer = () => $("svg", boite).setAttribute("viewBox", debout.matches ? "150 60 900 500" : "0 0 1200 560");
+  boite.addEventListener("change", (e) => regler(+e.target.value)); debout.addEventListener("change", cadrer); cadrer(); regler(3); boite.hidden = false;
+}
+
 /* ---------- Ce soir ---------- */
 {
   const auj = ouvert(maintenant), fin = maintenant.getDay() === 6 ? 23 : 22.5, h = maintenant.getHours() + maintenant.getMinutes() / 60, suivant = soirs.find((d) => cle(d) !== cle(maintenant));

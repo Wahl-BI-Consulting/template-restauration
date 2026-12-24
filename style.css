@@ -131,7 +131,17 @@ legend{padding:0 0 10px;color:var(--cendre);font-size:15px}
 .recap h3{font-size:1.7rem;margin-bottom:12px}
 .recap button{background:none;border:1px solid #7b6a5c;border-radius:3px;min-height:44px;padding:0 16px;margin-top:14px}
 
-.provenance h2{max-width:13ch}
+.provenance h2{max-width:16ch}
+.coupe{margin-top:48px}
+.coupe svg{display:block;width:100%;height:auto;border-radius:4px}
+.coupe text{font:400 21px "Inter Tight",sans-serif;fill:var(--lin)}
+.charbon{stroke:#160805;stroke-width:1.6;transition:fill .9s,opacity .6s}
+.flamme{mix-blend-mode:screen}
+.flamme,#gril{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .6s}
+#buches,#dessus,#dessous,#lit-vif,#lueur-coupe,.mot{transition:opacity .6s}
+.mois.heures-feu{margin-top:24px}
+.heures-feu div{grid-template-columns:repeat(5,1fr);max-width:620px}
+.dit-feu{margin-top:16px;font:400 1.3rem/1.35 Fraunces,Georgia,serif;min-height:2.7em}
 .provenance-corps{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,110px);margin-top:48px;align-items:start}
 .gros{font:300 clamp(1.4rem,2.1vw,2.1rem)/1.35 Fraunces,Georgia,serif;max-width:24em}
 table{width:100%;border-collapse:collapse;text-align:left}
@@ -144,6 +154,12 @@ tbody th{font:400 1.2rem/1.4 Fraunces,Georgia,serif}
 .ce-soir{margin-top:20px;color:var(--feu);font-size:1.15rem;max-width:18em}
 .venir dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--trait)}
 .venir dd{white-space:nowrap}
+.venir .avant{grid-column:1/-1;margin-top:clamp(20px,4vh,48px)}
+.avant h3{font-size:1.7rem;color:var(--feu);margin-bottom:28px}
+.avant dl{columns:3;column-gap:clamp(32px,5vw,90px)}
+.venir .avant dl div{display:block;break-inside:avoid;border:0;padding:0 0 24px}
+.avant dt{font:400 1.2rem/1.4 Fraunces,Georgia,serif}
+.venir .avant dd{white-space:normal;color:var(--cendre)}
 sup{font-size:.7em;line-height:0}
 address{font-style:normal;font-size:1.1rem;line-height:1.75;overflow-wrap:anywhere}
 address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;line-height:1.5}
@@ -155,7 +171,7 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
 .texte h2{font-size:1.6rem;margin:34px 0 8px}
 .texte .retour{display:inline-flex;align-items:center;min-height:46px;margin-top:28px}
 
-@media(max-width:1080px){.services,.cave{grid-template-columns:1fr 1fr}.service.grand{grid-row:span 2}.salle-corps{grid-template-columns:1fr}.plan-cadre{position:static}.venir{grid-template-columns:1fr 1fr}.venir>div:first-child{grid-column:1/-1}}
+@media(max-width:1080px){.services,.cave{grid-template-columns:1fr 1fr}.service.grand{grid-row:span 2}.salle-corps{grid-template-columns:1fr}.plan-cadre{position:static}.venir{grid-template-columns:1fr 1fr}.venir>div:first-child{grid-column:1/-1}.avant dl{columns:2}}
 /* Écran debout : le foyer se règle sur la largeur, sous le texte ; --socle le remonte au-dessus du formulaire. */
 @media(max-aspect-ratio:1/1){
   .accueil{--socle:60px;padding-bottom:64px;background:#0b0807 url(foyer-haut.webp) left 50% bottom calc(var(--socle) - 50vw)/100% auto no-repeat}
@@ -180,6 +196,8 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
   .mois div{grid-template-columns:repeat(4,1fr)}
   .mois label{border:0!important}
   .mois span{min-height:48px}
+  .heures-feu div{grid-template-columns:repeat(5,1fr)}
+  .coupe .mot{display:none}
   .vins th span{display:block;margin:0}
   .vins td{width:3.8em}
   .carte-actions{align-items:stretch;flex-direction:column}
@@ -188,6 +206,7 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
   .rapide{display:grid;grid-template-columns:1fr 1fr;margin-top:0}
   .rapide button{grid-column:1/-1;min-height:54px}
   .rapide label{padding:10px 14px}
+  .avant dl{columns:1}
   .venir dl div{flex-wrap:wrap;gap:0 20px}
   th,td{padding-right:10px}
   tbody th{font-size:1.05rem}
