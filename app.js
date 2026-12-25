@@ -158,13 +158,14 @@ choisirSoir(soirs[0]); lireLien(); addEventListener("hashchange", lireLien);
 const ligne = (nom, texte) => { const o = new TextEncoder(); let l = "", s = []; for (const c of `${nom}:${texte}`) { if (o.encode(l + c).length > 74) { s.push(l); l = " "; } l += c; } return [...s, l].join("\r\n"); };
 const propre = (t) => t.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
 function agenda() {
-  const jour = cle(etat.soir).replaceAll("-", ""), [h, m] = etat.heure.match(/\d+/g), utc = new Date().toISOString().replace(/[-:]|\.\d+/g, ""), n = etat.couverts;
+  // Fin deux heures et demie plus tard, au plus tard à la fermeture ; rappel la veille à midi, avant la limite d'annulation de 18 h
+  const jour = cle(etat.soir).replaceAll("-", ""), [h, m] = etat.heure.match(/\d+/g), fin = Math.min(h * 60 + +m + 150, etat.soir.getDay() === 6 ? 1380 : 1350), utc = new Date().toISOString().replace(/[-:]|\.\d+/g, ""), n = etat.couverts;
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Table du Vallon//Demonstration//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VTIMEZONE", "TZID:Europe/Zurich", "BEGIN:STANDARD", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "END:STANDARD", "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "END:DAYLIGHT", "END:VTIMEZONE",
-    "BEGIN:VEVENT", `UID:${jour}-${etat.table}-${utc}@tableduvallon.example`, `DTSTAMP:${utc}`, `DTSTART;TZID=Europe/Zurich:${jour}T${h}${m}00`, "DURATION:PT2H30M", "STATUS:TENTATIVE",
+    "BEGIN:VEVENT", `UID:${jour}-${etat.table}-${utc}@tableduvallon.example`, `DTSTAMP:${utc}`, `DTSTART;TZID=Europe/Zurich:${jour}T${h}${m}00`, `DTEND;TZID=Europe/Zurich:${jour}T${Math.floor(fin / 60)}${deux(fin % 60)}00`, "STATUS:TENTATIVE",
     ligne("SUMMARY", propre(`Table du Vallon, ${n} ${n > 1 ? "personnes" : "personne"}`)), ligne("LOCATION", propre("Table du Vallon, Chemin du Vallon 12, 1096 Cully")),
     ligne("DESCRIPTION", propre(`${nomTable()}, ${table(etat.table).lieu}.\n${sans.length ? `À signaler à la cuisine : ${sansTexte()}.\n` : ""}Un empêchement : +41 21 000 00 00.\nSite de démonstration : restaurant fictif, aucune table n’est retenue.`)), ligne("URL", lien()),
-    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT24H", ligne("DESCRIPTION", propre("Demain, Table du Vallon")), "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+    "BEGIN:VALARM", "ACTION:DISPLAY", `TRIGGER:-PT${+h + 12}H${+m ? `${+m}M` : ""}`, ligne("DESCRIPTION", propre("Demain, Table du Vallon")), "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
 }
 
 /* ---------- La demande ---------- */
