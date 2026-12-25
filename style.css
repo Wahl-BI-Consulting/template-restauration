@@ -127,7 +127,7 @@ legend{padding:0 0 10px;color:var(--cendre);font-size:15px}
 .etat small{display:block;margin-top:8px;font:400 16px/1.45 "Inter Tight",sans-serif;color:var(--cendre)}
 .etat button{display:block;margin-top:10px;background:none;border:1px solid var(--feu);border-radius:3px;min-height:44px;padding:0 16px;font:500 16px "Inter Tight",sans-serif;color:var(--feu)}
 .coordonnees button{margin-top:18px;width:100%}
-.recap{border:1px solid var(--feu);border-radius:4px;padding:24px}
+.recap{overflow-wrap:anywhere;border:1px solid var(--feu);border-radius:4px;padding:24px}
 .recap h3{font-size:1.7rem;margin-bottom:12px}
 .recap button{background:none;border:1px solid #7b6a5c;border-radius:3px;min-height:44px;padding:0 16px;margin-top:14px}
 
