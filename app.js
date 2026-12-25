@@ -181,10 +181,10 @@ f.addEventListener("submit", (e) => {
   ajouter("h3", "Demande prête"); ajouter("p", `${LONG.format(etat.soir)[0].toUpperCase()}${LONG.format(etat.soir).slice(1)} à ${etat.heure}, ${n} ${n > 1 ? "personnes" : "personne"}.`); ajouter("p", `${nomTable()}, ${table(etat.table).lieu}.`); ajouter("p", `Nom et téléphone : ${$("#nom").value.trim()}, ${$("#tel").value.trim()}.`);
   if (sans.length) ajouter("p", `À signaler à la cuisine : ${sansTexte()}.`); const plus = $$("[name=venue]:checked", f).map((x) => x.value); if (plus.length) ajouter("p", `À prévoir : ${plus.join(", ")}.`); if ($("#mot").value.trim()) ajouter("p", `Précision : ${$("#mot").value.trim()}`);
   ajouter("p", "Démonstration : rien n’est envoyé.");
-  const suite = ajouter("div", ""), dit = ajouter("p", ""); suite.className = "suite"; dit.className = "dit"; dit.setAttribute("role", "status");
+  const mois = etat.soir.getMonth() + 1, suite = ajouter("div", ""), dit = ajouter("p", ""); suite.className = "suite"; dit.className = "dit"; dit.setAttribute("role", "status");
   bouton("Mettre dans l’agenda", () => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([agenda()], { type: "text/calendar;charset=utf-8" })); a.href = u; a.download = `table-du-vallon-${cle(etat.soir)}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); dit.textContent = "Fichier d’agenda créé, avec un rappel la veille."; }, suite);
   bouton("Copier le lien pour les convives", async () => { try { await navigator.clipboard.writeText(lien()); dit.textContent = "Lien copié. Il montre le soir, l’heure et la table, sans nom ni téléphone."; } catch { dit.textContent = `Lien à copier : ${lien()}`; } }, suite);
-  bouton(sans.length ? `Imprimer la carte ${sansTexte()}` : `Imprimer la carte ${deMois(+carte.mois.value)}`, () => print(), suite);
+  bouton(sans.length ? `Imprimer la carte ${sansTexte()}` : `Imprimer la carte ${deMois(mois)}`, () => { poserMois(mois); print(); }, suite);
   bouton("Modifier", () => { r.hidden = true; $("#coordonnees").hidden = false; $("#nom").focus(); }, suite);
   $("#coordonnees").hidden = true; r.hidden = false; r.focus();
 });
