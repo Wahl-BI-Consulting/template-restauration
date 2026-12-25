@@ -12,7 +12,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.con
 
 /* ---------- Dates ---------- */
 const nf = (o) => new Intl.DateTimeFormat("fr-CH", o);
-const JOUR = nf({ weekday: "short" }), MOIS = nf({ month: "short" }), MOISLONG = nf({ month: "long" }), LONG = nf({ weekday: "long", day: "numeric", month: "long" });
+const JOUR = nf({ weekday: "short" }), MOIS = nf({ month: "short" }), MOISLONG = nf({ month: "long" }), longue = nf({ weekday: "long", day: "numeric", month: "long" }), LONG = { format: (d) => longue.format(d).replace(" 1 ", " 1er ") };
 const deux = (n) => String(n).padStart(2, "0"), cle = (d) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 const FERIES = ["12-24", "12-25", "01-01"];
 const ouvert = (d) => d.getDay() >= 2 && !FERIES.includes(cle(d).slice(5));
@@ -131,7 +131,7 @@ function choisirCouverts(n) { if (groupe(n) !== groupe(etat.couverts)) etat.tabl
 
 for (const s of [f.couverts, rapide.couverts]) { for (let n = 1; n < 9; n++) s.add(new Option(`${n} ${n > 1 ? "personnes" : "personne"}`, n)); s.add(new Option("9 personnes et plus", 9)); s.value = 2; }
 for (const d of soirs) {
-  rapide.soir.add(new Option(`${JOUR.format(d)} ${d.getDate()} ${MOIS.format(d)}`, cle(d)));
+  rapide.soir.add(new Option(`${JOUR.format(d)} ${d.getDate() === 1 ? "1er" : d.getDate()} ${MOIS.format(d)}`, cle(d)));
   $("#soirs").insertAdjacentHTML("beforeend", `<label><input type="radio" name="soir" value="${cle(d)}" aria-label="${LONG.format(d)}"><span aria-hidden="true">${JOUR.format(d)}<b>${d.getDate()}</b>${MOIS.format(d)}</span></label>`);
 }
 debout.addEventListener("change", dessinerSalle);
