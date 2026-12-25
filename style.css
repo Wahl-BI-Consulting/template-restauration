@@ -212,6 +212,8 @@ address span{display:block;margin-top:14px;color:var(--cendre);font-size:1rem;li
   tbody th{font-size:1.05rem}
 }
 @media(max-height:860px) and (min-width:901px){h1{font-size:min(6.4vw,10vh)}}
+/* Contraste forcé par le système : les fonds sont effacés, le choix fait doit rester visible */
+@media(forced-colors:active){:is(.mois,.regimes,.soirs) input:checked+span,.soirs input:checked+span b{forced-color-adjust:none;background:Highlight;border-color:Highlight;color:HighlightText!important}button[type=submit]{border:1px solid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* La carte imprimée : une page A4, noir sur blanc, sans les plats écartés par les régimes choisis. */
