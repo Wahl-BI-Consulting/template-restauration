@@ -26,7 +26,7 @@ let sans = [];
 const sansTexte = () => sans.map((x) => `sans ${REGIMES[x][1]}`).join(", ");
 for (const z of $$("[data-regimes]")) z.innerHTML = Object.entries(REGIMES).map(([k, [nom]]) => `<label><input type="checkbox" name="sans" value="${k}"> <span>${nom}</span></label>`).join("");
 function poserRegimes(liste) { sans = Object.keys(REGIMES).filter((k) => liste.includes(k)); for (const x of $$("[name=sans]")) x.checked = sans.includes(x.value); filtrer(); }
-addEventListener("change", (e) => { if (e.target.name === "sans") poserRegimes(e.target.checked ? [...sans, e.target.value] : sans.filter((x) => x !== e.target.value)); });
+addEventListener("change", (e) => { if (e.target.name !== "sans") return; poserRegimes(e.target.checked ? [...sans, e.target.value] : sans.filter((x) => x !== e.target.value)); $("#recap").hidden || dire(); });
 
 /* ---------- La carte : chaque plat paraît pendant les mois de sa saison ---------- */
 const carte = $("#filtres"); carte.hidden = false;
@@ -136,7 +136,7 @@ for (const d of soirs) {
 }
 debout.addEventListener("change", dessinerSalle);
 plan.addEventListener("click", (e) => { const b = e.target.closest(".table"); if (!b) return; const n = +b.dataset.n; etat.table = etat.table === n ? null : n; dessinerSalle(); dire(); $(`.table[data-n="${n}"]`).focus({ preventScroll: true }); });
-f.addEventListener("change", ({ target: x }) => { if (x.name === "soir") choisirSoir(soirs.find((d) => cle(d) === x.value)); if (x.name === "couverts") { choisirCouverts(+x.value); rafraichir(); } if (x.name === "heure") { etat.heure = x.value; dire(); } if (x.name === "sans") $("#recap").hidden || dire(); });
+f.addEventListener("change", ({ target: x }) => { if (x.name === "soir") choisirSoir(soirs.find((d) => cle(d) === x.value)); if (x.name === "couverts") { choisirCouverts(+x.value); rafraichir(); } if (x.name === "heure") { etat.heure = x.value; dire(); } });
 rapide.addEventListener("submit", (e) => { e.preventDefault(); choisirCouverts(+rapide.couverts.value); choisirSoir(soirs.find((d) => cle(d) === rapide.soir.value)); $("#salle").scrollIntoView(); ($(".table:not(:disabled)") || $("#etat button"))?.focus({ preventScroll: true }); });
 
 /* ---------- Le lien : la composition tient dans l'ancre, sans nom ni téléphone ---------- */
