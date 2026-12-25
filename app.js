@@ -43,7 +43,7 @@ function filtrer() {
     if (!li.hidden) { total++; ok += !gene.length; }
   }
   $("#carte-titre").textContent = `La carte ${deMois(m)}`; $("#titre-imprime").textContent = `Carte ${deMois(m)}${sans.length ? ", " + sansTexte() : ""}`;
-  $("#compte").textContent = sans.length ? `${ok} plats sur ${total} conviennent` : `${total} plats ce mois-ci`;
+  $("#compte").textContent = sans.length ? `${ok} plats sur ${total} conviennent` : `${total} plats en ${nomMois(m)}`;
 }
 const poserMois = (m) => { carte.mois.value = m; filtrer(); };
 carte.addEventListener("change", (e) => e.target.name === "mois" && filtrer()); carte.addEventListener("submit", (e) => e.preventDefault());
@@ -148,7 +148,7 @@ function lireLien() {
   const d = soirs.find((x) => cle(x) === q.get("soir")), n = Number(q.get("couverts")), h = HEURES.find((x) => x.replace(/\D/g, "") === q.get("heure")), t = table(Number(q.get("table")));
   if (Number.isInteger(n) && n > 0 && n < 9) choisirCouverts(n); if (h) f.heure.value = etat.heure = h;
   poserRegimes([...(q.get("sans") || "")]); etat.table = d && t && convient(d, t, etat.couverts) ? t.n : null; choisirSoir(d || soirs[0]);
-  if (!d) { const s = document.createElement("small"); s.textContent = "Le soir du lien n’est plus proposé. Voici le prochain."; zone.append(s); }
+  if (!d) { const s = document.createElement("small"); s.textContent = "Cette date n’est plus proposée. Voici le prochain soir ouvert."; zone.append(s); }
   $("#salle").scrollIntoView({ behavior: "instant" }); return true;
 }
 choisirSoir(soirs[0]); lireLien(); addEventListener("hashchange", lireLien);
