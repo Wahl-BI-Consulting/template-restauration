@@ -43,7 +43,7 @@ function filtrer() {
     if (!li.hidden) { total++; ok += !gene.length; }
   }
   $("#carte-titre").textContent = `La carte ${deMois(m)}`; $("#titre-imprime").textContent = `Carte ${deMois(m)}${sans.length ? ", " + sansTexte() : ""}`;
-  $("#compte").textContent = sans.length ? `${ok} plats sur ${total} conviennent` : `${total} plats en ${nomMois(m)}`;
+  $("#compte").textContent = sans.length ? `${ok} plat${ok > 1 ? "s" : ""} sur ${total} convien${ok > 1 ? "nent" : "t"}` : `${total} plats en ${nomMois(m)}`;
 }
 const poserMois = (m) => { carte.mois.value = m; filtrer(); };
 carte.addEventListener("change", (e) => e.target.name === "mois" && filtrer()); carte.addEventListener("submit", (e) => e.preventDefault());
