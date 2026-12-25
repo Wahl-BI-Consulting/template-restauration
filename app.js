@@ -16,9 +16,11 @@ const JOUR = nf({ weekday: "short" }), MOIS = nf({ month: "short" }), MOISLONG =
 const deux = (n) => String(n).padStart(2, "0"), cle = (d) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 const FERIES = ["12-24", "12-25", "01-01"];
 const ouvert = (d) => d.getDay() >= 2 && !FERIES.includes(cle(d).slice(5));
-const maintenant = new Date();
+let maintenant = new Date();
 /** Les dix prochains soirs ouverts ; le soir même se réserve en ligne jusqu'à 16 h. */
-const soirs = []; for (let i = maintenant.getHours() < 16 ? 0 : 1; soirs.length < 10; i++) { const d = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + i); if (ouvert(d)) soirs.push(d); }
+const soirs = [];
+function lister() { soirs.length = 0; for (let i = maintenant.getHours() < 16 ? 0 : 1; soirs.length < 10; i++) { const d = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + i); if (ouvert(d)) soirs.push(d); } }
+lister();
 
 /* ---------- Régimes : un seul choix, tenu à jour sur la carte et dans la réservation ---------- */
 const REGIMES = { v: ["Viande", "viande"], p: ["Poisson", "poisson"], c: ["Porc", "porc"], g: ["Gluten", "gluten"], l: ["Lait", "lait"], o: ["Œuf", "œuf"], n: ["Fruits à coque", "fruits à coque"], a: ["Alcool", "alcool"] };
@@ -130,10 +132,14 @@ function choisirSoir(d) { etat.soir = d; f.soir.value = cle(d); rapide.soir.valu
 function choisirCouverts(n) { if (groupe(n) !== groupe(etat.couverts)) etat.table = null; etat.couverts = n; f.couverts.value = n; rapide.couverts.value = n; }
 
 for (const s of [f.couverts, rapide.couverts]) { for (let n = 1; n < 9; n++) s.add(new Option(`${n} ${n > 1 ? "personnes" : "personne"}`, n)); s.add(new Option("9 personnes et plus", 9)); s.value = 2; }
-for (const d of soirs) {
-  rapide.soir.add(new Option(`${JOUR.format(d)} ${d.getDate() === 1 ? "1er" : d.getDate()} ${MOIS.format(d)}`, cle(d)));
-  $("#soirs").insertAdjacentHTML("beforeend", `<label><input type="radio" name="soir" value="${cle(d)}" aria-label="${LONG.format(d)}"><span aria-hidden="true">${JOUR.format(d)}<b>${d.getDate()}</b>${MOIS.format(d)}</span></label>`);
+function afficherSoirs() {
+  rapide.soir.replaceChildren(); $("#soirs").replaceChildren();
+  for (const d of soirs) {
+    rapide.soir.add(new Option(`${JOUR.format(d)} ${d.getDate() === 1 ? "1er" : d.getDate()} ${MOIS.format(d)}`, cle(d)));
+    $("#soirs").insertAdjacentHTML("beforeend", `<label><input type="radio" name="soir" value="${cle(d)}" aria-label="${LONG.format(d)}"><span aria-hidden="true">${JOUR.format(d)}<b>${d.getDate()}</b>${MOIS.format(d)}</span></label>`);
+  }
 }
+afficherSoirs();
 debout.addEventListener("change", dessinerSalle);
 plan.addEventListener("click", (e) => { const b = e.target.closest(".table"); if (!b) return; const n = +b.dataset.n; etat.table = etat.table === n ? null : n; dessinerSalle(); dire(); $(`.table[data-n="${n}"]`).focus({ preventScroll: true }); });
 f.addEventListener("change", ({ target: x }) => { if (x.name === "soir") choisirSoir(soirs.find((d) => cle(d) === x.value)); if (x.name === "couverts") { choisirCouverts(+x.value); rafraichir(); } if (x.name === "heure") { etat.heure = x.value; dire(); } });
@@ -142,13 +148,14 @@ rapide.addEventListener("submit", (e) => { e.preventDefault(); choisirCouverts(+
 /* ---------- Le lien : la composition tient dans l'ancre, sans nom ni téléphone ---------- */
 const HEURES = [...f.heure.options].map((o) => o.value);
 const lien = () => `${location.origin}${location.pathname}#soir=${cle(etat.soir)}&couverts=${etat.couverts}&heure=${etat.heure.replace(/\D/g, "")}&table=${etat.table}${sans.length ? `&sans=${sans.join("")}` : ""}`;
+const perimee = () => { const s = document.createElement("small"); s.textContent = "Cette date n’est plus proposée. Voici le prochain soir ouvert."; zone.append(s); };
 /** Chaque valeur lue est comparée aux choix possibles ; ce qui n'en fait pas partie est ignoré. */
 function lireLien() {
   const q = new URLSearchParams(location.hash.slice(1)); if (!q.has("soir")) return false;
   const d = soirs.find((x) => cle(x) === q.get("soir")), n = Number(q.get("couverts")), h = HEURES.find((x) => x.replace(/\D/g, "") === q.get("heure")), t = table(Number(q.get("table")));
   if (Number.isInteger(n) && n > 0 && n < 9) choisirCouverts(n); if (h) f.heure.value = etat.heure = h;
   poserRegimes([...(q.get("sans") || "")]); etat.table = d && t && convient(d, t, etat.couverts) ? t.n : null; choisirSoir(d || soirs[0]);
-  if (!d) { const s = document.createElement("small"); s.textContent = "Cette date n’est plus proposée. Voici le prochain soir ouvert."; zone.append(s); }
+  if (!d) perimee();
   history.replaceState({ lu: true }, ""); // au retour arrière, un lien déjà lu ne défait pas les choix faits depuis
   $("#salle").scrollIntoView({ behavior: "instant" }); return true;
 }
@@ -174,7 +181,7 @@ const controler = (champ, message) => { const refus = message(champ.value.trim()
 const REGLES = { nom: (v) => (/\p{L}.*\p{L}/u.test(v) ? "" : "Indiquez le nom de la réservation."), tel: (v) => { const n = v.replace(/\D/g, "").length; return /^[\d\s+().\/-]+$/.test(v) && n >= 9 && n <= 15 ? "" : "Indiquez un numéro de neuf à quinze chiffres."; } };
 for (const id in REGLES) $("#" + id).addEventListener("input", (e) => e.target.hasAttribute("aria-invalid") && controler(e.target, REGLES[id]));
 f.addEventListener("submit", (e) => {
-  e.preventDefault(); if (!etat.table) return;
+  e.preventDefault(); avancer(); if (!etat.table) return;
   const refus = Object.keys(REGLES).filter((id) => !controler($("#" + id), REGLES[id])); if (refus.length) { $("#" + refus[0]).focus(); return; }
   const r = $("#recap"), n = etat.couverts, ajouter = (balise, texte, parent = r) => { const x = document.createElement(balise); x.textContent = texte; parent.append(x); return x; }; r.textContent = "";
   const bouton = (texte, agir, parent) => { const b = ajouter("button", texte, parent); b.type = "button"; b.addEventListener("click", () => agir(b)); return b; };
@@ -239,8 +246,17 @@ let k = 0; for (const liste of [charbons.filter((c) => !devant(c)), charbons.fil
   boite.addEventListener("change", (e) => regler(+e.target.value)); debout.addEventListener("change", cadrer); cadrer(); regler(3); boite.hidden = false;
 }
 
-/* ---------- Ce soir ---------- */
-{
+/* ---------- Ce soir, et l'heure qui avance pendant la visite ---------- */
+function ceSoir() {
   const auj = ouvert(maintenant), fin = maintenant.getDay() === 6 ? 23 : 22.5, h = maintenant.getHours() + maintenant.getMinutes() / 60, suivant = soirs.find((d) => cle(d) !== cle(maintenant));
   $("#ce-soir").textContent = auj && h < 16 ? "Ouvert ce soir dès 19 h. Réservation en ligne jusqu’à 16 h." : auj && h < fin ? "Ouvert ce soir. Pour une table de dernière minute, appelez le +41 21 000 00 00." : `Prochain service : ${LONG.format(suivant)}, dès 19 h.`;
 }
+/** À 16 h et à minuit, les soirs proposés changent ; une demande déjà prête reste telle quelle. */
+function avancer() {
+  const avant = maintenant; maintenant = new Date(); ceSoir();
+  if (!$("#recap").hidden) { maintenant = avant; return; }
+  if (cle(avant) === cle(maintenant) && (avant.getHours() < 16) === (maintenant.getHours() < 16)) return;
+  lister(); afficherSoirs(); const garde = soirs.find((d) => cle(d) === cle(etat.soir));
+  if (garde) f.soir.value = rapide.soir.value = cle(garde); else { choisirSoir(soirs[0]); perimee(); }
+}
+ceSoir(); setInterval(avancer, 20000);
