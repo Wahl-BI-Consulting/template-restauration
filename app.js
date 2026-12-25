@@ -149,9 +149,10 @@ function lireLien() {
   if (Number.isInteger(n) && n > 0 && n < 9) choisirCouverts(n); if (h) f.heure.value = etat.heure = h;
   poserRegimes([...(q.get("sans") || "")]); etat.table = d && t && convient(d, t, etat.couverts) ? t.n : null; choisirSoir(d || soirs[0]);
   if (!d) { const s = document.createElement("small"); s.textContent = "Cette date n’est plus proposée. Voici le prochain soir ouvert."; zone.append(s); }
+  history.replaceState({ lu: true }, ""); // au retour arrière, un lien déjà lu ne défait pas les choix faits depuis
   $("#salle").scrollIntoView({ behavior: "instant" }); return true;
 }
-choisirSoir(soirs[0]); lireLien(); addEventListener("hashchange", lireLien);
+choisirSoir(soirs[0]); lireLien(); addEventListener("hashchange", () => history.state?.lu || lireLien());
 
 /* ---------- Le fichier d'agenda ---------- */
 /** Ligne iCalendar : caractères réservés échappés, coupée à 74 octets comme le demande la norme. */
